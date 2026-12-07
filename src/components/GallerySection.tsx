@@ -30,7 +30,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
     <section
       id="gallery"
       ref={ref}
-      className="relative py-28 sm:py-32 bg-[#0a0a0a] border-t border-white/[0.08] text-white overflow-hidden"
+      className="relative py-28 sm:py-32 bg-[var(--theme-bg)] border-t border-[var(--theme-border)] text-[var(--theme-text)] overflow-hidden theme-transition"
     >
       {/* Interactive Floating Luminous Light Bokeh Canvas */}
       <GalleryCanvas />
@@ -38,7 +38,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
       <div className="container mx-auto px-6 max-w-6xl relative z-10 pointer-events-auto">
         {/* Header & Category Filters */}
         <div
-          className={`flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 border-b border-white/[0.08] pb-6 reveal-base ${
+          className={`flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 border-b border-[var(--theme-border)] pb-6 reveal-base ${
             isVisible ? 'reveal-active' : ''
           }`}
           style={{ transitionDelay: '0.1s' }}
@@ -47,7 +47,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             <span className="text-xs font-mono uppercase tracking-widest text-[#60a5fa] font-semibold block mb-1">
               // CAMPUS LIFE &amp; WORKSHOPS
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-white">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-[var(--theme-text)]">
               ACTIVITIES <span className="text-[#60a5fa]">//</span> GALLERY
             </h2>
           </div>
@@ -63,7 +63,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                 className={`px-3 py-1.5 text-xs font-mono font-medium rounded-lg transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#60a5fa] ${
                   activeCategory === cat
                     ? 'bg-[#60a5fa] text-black font-bold shadow-sm'
-                    : 'bg-[#161616] border border-white/[0.08] text-slate-400 hover:text-white'
+                    : 'bg-[var(--theme-surface-2)] border border-[var(--theme-border)] text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] theme-transition'
                 }`}
               >
                 {cat}
@@ -75,14 +75,14 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
         {/* Gallery Grid */}
         {filteredItems.length === 0 ? (
           <div
-            className={`border border-dashed border-white/10 rounded-2xl p-12 text-center bg-[#111111] flex flex-col items-center justify-center space-y-3 reveal-base ${
+            className={`border border-dashed border-[var(--theme-border-strong)] rounded-2xl p-12 text-center bg-[var(--theme-surface)] flex flex-col items-center justify-center space-y-3 reveal-base theme-transition ${
               isVisible ? 'reveal-active' : ''
             }`}
             style={{ transitionDelay: '0.2s' }}
           >
             <ImageIcon className="w-12 h-12 text-slate-600 mb-2" />
-            <h3 className="text-lg font-display font-bold text-slate-200">No Activity Photos Added Yet</h3>
-            <p className="text-sm font-sans text-slate-400 max-w-md">
+            <h3 className="text-lg font-display font-bold text-[var(--theme-text)]">No Activity Photos Added Yet</h3>
+            <p className="text-sm font-sans text-[var(--theme-text-muted)] max-w-md">
               This gallery is ready for your uploaded workshop photos, team lab sessions, and university activities.
             </p>
           </div>
@@ -94,7 +94,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                 onClick={() => setSelectedPhoto(item)}
                 onMouseEnter={() => onCursorEnter?.('ZOOM', 'hover')}
                 onMouseLeave={onCursorLeave}
-                className={`group cursor-pointer rounded-2xl overflow-hidden bg-[#161616] border border-white/[0.08] hover:border-white/25 transition-all duration-300 flex flex-col justify-between shadow-lg hover:-translate-y-1.5 reveal-base ${
+                className={`group cursor-pointer rounded-2xl overflow-hidden bg-[var(--theme-surface-2)] border border-[var(--theme-border)] hover:border-[#60a5fa]/40 transition-all duration-300 flex flex-col justify-between shadow-[var(--theme-surface-shadow)] hover:-translate-y-1.5 reveal-base theme-transition ${
                   isVisible ? 'reveal-active' : ''
                 }`}
                 style={{ transitionDelay: `${0.1 * (idx + 1)}s` }}
@@ -104,7 +104,10 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                     <img
                       src={item.imageUrl}
                       alt={item.title}
+                      width={800}
+                      height={600}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
@@ -150,7 +153,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#161616] border border-white/10 rounded-2xl max-w-2xl w-full p-4 sm:p-6 relative max-h-[90vh] overflow-y-auto text-slate-200"
+            className="bg-[var(--theme-surface-2)] border border-[var(--theme-border-strong)] rounded-2xl max-w-2xl w-full p-4 sm:p-6 relative max-h-[90vh] overflow-y-auto text-[var(--theme-text)] theme-transition"
           >
             <button
               type="button"
@@ -165,6 +168,9 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
               <img
                 src={selectedPhoto.imageUrl}
                 alt={selectedPhoto.title}
+                width={1200}
+                height={900}
+                decoding="async"
                 className="max-h-[60vh] w-auto object-contain"
               />
             </div>

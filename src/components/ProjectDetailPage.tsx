@@ -26,7 +26,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
   const nextProject = PROJECTS_DATA[(currentIndex + 1) % PROJECTS_DATA.length];
 
   return (
-    <article className="min-h-screen pt-28 pb-20 bg-[#05050a] text-slate-100 relative">
+    <article className="min-h-screen pt-28 pb-20 bg-[var(--theme-bg-deep)] text-[var(--theme-text)] relative theme-transition">
       <div className="container mx-auto px-6 max-w-4xl">
         {/* Back navigation */}
         <button
@@ -34,7 +34,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           onClick={onBack}
           onMouseEnter={() => onCursorEnter?.('BACK', 'hover')}
           onMouseLeave={onCursorLeave}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0f1015] border border-slate-800 text-slate-400 hover:text-white transition-colors mb-8 focus-visible:ring-2 focus-visible:ring-[#3b66f5]"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--theme-surface)] border border-[var(--theme-border-strong)] text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] transition-colors mb-8 focus-visible:ring-2 focus-visible:ring-[#3b66f5] theme-transition"
         >
           <ArrowLeft className="w-4 h-4" />
           <span className="text-xs font-mono">Back to Overview</span>
@@ -87,37 +87,37 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
         {/* Architecture & Details */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="md:col-span-2 space-y-8">
-            <section className="bg-[#0f1015] border border-slate-800/80 p-6 sm:p-8 rounded-2xl">
-              <h2 className="text-lg font-bold text-white font-mono mb-4 flex items-center gap-2">
+            <section className="bg-[var(--theme-surface)] border border-[var(--theme-border)] p-6 sm:p-8 rounded-2xl theme-transition">
+              <h2 className="text-lg font-bold text-[var(--theme-text)] font-mono mb-4 flex items-center gap-2">
                 <Layers className="w-4 h-4 text-[#3b66f5]" />
                 <span>Architecture &amp; System Overview</span>
               </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-[var(--theme-text-secondary)] text-sm sm:text-base leading-relaxed">
                 {project.fullDescription}
               </p>
             </section>
 
-            <section className="bg-[#0f1015] border border-slate-800/80 p-6 sm:p-8 rounded-2xl">
-              <h2 className="text-lg font-bold text-white font-mono mb-4 flex items-center gap-2">
+            <section className="bg-[var(--theme-surface)] border border-[var(--theme-border)] p-6 sm:p-8 rounded-2xl theme-transition">
+              <h2 className="text-lg font-bold text-[var(--theme-text)] font-mono mb-4 flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <span>Verified Metrics &amp; Benchmarks</span>
               </h2>
-              <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-sm font-mono text-slate-300">
+              <div className="p-4 rounded-xl bg-black/5 dark:bg-slate-900/80 border border-[var(--theme-border)] text-sm font-mono text-[var(--theme-text-secondary)]">
                 {project.metrics}
               </div>
             </section>
           </div>
 
           <aside className="space-y-6">
-            <div className="bg-[#0f1015] border border-slate-800/80 p-6 rounded-2xl">
-              <h3 className="text-xs font-mono font-bold uppercase text-slate-400 mb-3">
+            <div className="bg-[var(--theme-surface)] border border-[var(--theme-border)] p-6 rounded-2xl theme-transition">
+              <h3 className="text-xs font-mono font-bold uppercase text-[var(--theme-text-muted)] mb-3">
                 Tech Stack
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 text-xs font-mono bg-slate-900 border border-slate-800 text-slate-300 rounded-md"
+                    className="px-2.5 py-1 text-xs font-mono bg-black/5 dark:bg-slate-900 border border-[var(--theme-border)] text-[var(--theme-text-secondary)] rounded-md"
                   >
                     {tag}
                   </span>
@@ -126,17 +126,17 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             </div>
 
             {nextProject && nextProject.id !== project.id && (
-              <div className="bg-[#0f1015] border border-slate-800/80 p-6 rounded-2xl">
-                <h3 className="text-xs font-mono font-bold uppercase text-slate-400 mb-2">
+              <div className="bg-[var(--theme-surface)] border border-[var(--theme-border)] p-6 rounded-2xl theme-transition">
+                <h3 className="text-xs font-mono font-bold uppercase text-[var(--theme-text-muted)] mb-2">
                   Next Project
                 </h3>
                 <button
                   type="button"
                   onClick={() => onSelectProject(nextProject)}
-                  className="w-full text-left p-3 rounded-xl bg-slate-900/60 hover:bg-[#3b66f5]/10 border border-slate-800 hover:border-[#3b66f5]/50 transition-all group"
+                  className="w-full text-left p-3 rounded-xl bg-black/5 dark:bg-slate-900/60 hover:bg-[#3b66f5]/10 border border-[var(--theme-border)] hover:border-[#3b66f5]/50 transition-all group"
                 >
                   <span className="text-[10px] font-mono text-[#3b66f5] block">CONTINUE READING</span>
-                  <span className="font-bold text-white text-sm group-hover:text-[#3b66f5] transition-colors">
+                  <span className="font-bold text-[var(--theme-text)] text-sm group-hover:text-[#3b66f5] transition-colors">
                     {nextProject.title} →
                   </span>
                 </button>

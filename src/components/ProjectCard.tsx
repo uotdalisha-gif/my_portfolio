@@ -23,16 +23,16 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       onMouseLeave={() => {
         onCursorLeave?.();
       }}
-      className="group bg-[#141519] border border-white/[0.08] hover:border-[#60a5fa]/40 rounded-2xl overflow-hidden shadow-xl hover:shadow-[0_12px_36px_rgba(59,130,246,0.15)] hover:-translate-y-1.5 transition-all duration-300 ease-out flex flex-col justify-between relative"
+      className="group bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[#60a5fa]/40 rounded-2xl overflow-hidden shadow-[var(--theme-surface-shadow)] hover:shadow-[0_12px_36px_rgba(59,130,246,0.15)] hover:-translate-y-1.5 transition-all duration-300 ease-out flex flex-col justify-between relative theme-transition"
     >
       <div>
         {/* Simulated Browser Bar Mockup */}
-        <div className="bg-[#101114] text-white px-4 py-3 border-b border-white/[0.06] flex items-center justify-between font-mono text-xs">
+        <div className="bg-[var(--theme-surface-subtle)] text-[var(--theme-text)] px-4 py-3 border-b border-[var(--theme-border)] flex items-center justify-between font-mono text-xs theme-transition">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-red-500/70 inline-block" />
             <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70 inline-block" />
             <span className="w-2.5 h-2.5 rounded-full bg-green-500/70 inline-block" />
-            <span className="ml-2 text-slate-400 text-[11px] truncate max-w-[140px] sm:max-w-xs">
+            <span className="ml-2 text-[var(--theme-text-muted)] text-[11px] truncate max-w-[140px] sm:max-w-xs">
               https://school-management-sys.vercel.app
             </span>
           </div>
@@ -70,11 +70,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
         {/* Content Body */}
         <div className="p-6 sm:p-7">
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-5 font-normal">
+          <p className="text-[var(--theme-text-secondary)] text-sm sm:text-base leading-relaxed mb-5 font-normal">
             {project.description}
           </p>
 
-          <div className="p-3.5 bg-black/40 border border-white/[0.06] rounded-xl text-xs font-mono text-slate-300">
+          <div className="p-3.5 bg-black/5 dark:bg-black/40 border border-[var(--theme-border)] rounded-xl text-xs font-mono text-[var(--theme-text-secondary)]">
             <span className="font-bold text-[#60a5fa]">Impact:</span> {project.metrics}
           </div>
         </div>

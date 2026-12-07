@@ -46,7 +46,7 @@ export const About: React.FC<AboutProps> = ({
     <section
       id="about"
       ref={ref}
-      className="relative py-28 sm:py-36 bg-[#0c0c0e] overflow-hidden border-t border-white/[0.08]"
+      className="relative py-28 sm:py-36 bg-[var(--theme-bg-alt)] overflow-hidden border-t border-[var(--theme-border)] theme-transition"
     >
       {/* Interactive Topographic Lines */}
       <TopographicCanvas />
@@ -54,7 +54,7 @@ export const About: React.FC<AboutProps> = ({
       <div className="container mx-auto px-6 max-w-6xl relative z-10 pointer-events-auto">
         {/* Section Heading */}
         <div
-          className={`flex flex-col sm:flex-row sm:items-end justify-between mb-16 gap-4 border-b border-white/[0.08] pb-6 reveal-base ${
+          className={`flex flex-col sm:flex-row sm:items-end justify-between mb-16 gap-4 border-b border-[var(--theme-border)] pb-6 reveal-base ${
             isVisible ? 'reveal-active' : ''
           }`}
           style={{ transitionDelay: '0.1s' }}
@@ -63,11 +63,11 @@ export const About: React.FC<AboutProps> = ({
             <span className="text-xs font-mono uppercase tracking-widest text-[#60a5fa] font-bold block mb-1">
               <ScrambleText text="// GET TO KNOW ME" speed={25} />
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight font-display">
+            <h2 className="text-3xl sm:text-5xl font-black text-[var(--theme-text)] tracking-tight font-display">
               ABOUT ME <span className="text-[#60a5fa]">//</span> BACKGROUND
             </h2>
           </div>
-          <p className="text-xs font-mono text-slate-400 max-w-sm sm:text-right">
+          <p className="text-xs font-mono text-[var(--theme-text-muted)] max-w-sm sm:text-right">
             Computer Science student &amp; IT practitioner building resilient software and enterprise infrastructure.
           </p>
         </div>
@@ -77,18 +77,21 @@ export const About: React.FC<AboutProps> = ({
           
           {/* Left Column: Academic & Personal Identity Anchor (5 cols) */}
           <div
-            className={`lg:col-span-5 bg-[#141519] p-6 sm:p-8 rounded-3xl border border-white/[0.08] shadow-2xl space-y-6 reveal-base ${
+            className={`lg:col-span-5 bg-[var(--theme-surface)] p-6 sm:p-8 rounded-3xl border border-[var(--theme-border)] shadow-[var(--theme-surface-shadow)] space-y-6 reveal-base theme-transition ${
               isVisible ? 'reveal-active' : ''
             }`}
             style={{ transitionDelay: '0.2s' }}
           >
             {/* Avatar & Status Header */}
-            <div className="flex items-center gap-5 pb-6 border-b border-white/[0.08]">
+            <div className="flex items-center gap-5 pb-6 border-b border-[var(--theme-border)]">
               <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-white/20 bg-black shrink-0 shadow-lg">
                 <img
                   src={PROFILE_DATA.avatarUrl || '/avatar.jpg'}
                   alt={PROFILE_DATA.name}
+                  width={96}
+                  height={96}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top contrast-105"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
@@ -174,17 +177,17 @@ export const About: React.FC<AboutProps> = ({
             style={{ transitionDelay: '0.3s' }}
           >
             {/* The Story & Vision */}
-            <div className="bg-[#141519] p-6 sm:p-8 rounded-3xl border border-white/[0.08] shadow-2xl space-y-4">
+            <div className="bg-[var(--theme-surface)] p-6 sm:p-8 rounded-3xl border border-[var(--theme-border)] shadow-[var(--theme-surface-shadow)] space-y-4 theme-transition">
               <span className="text-xs font-mono font-bold text-[#60a5fa] uppercase tracking-wider block">
                 // ENGINEERING PHILOSOPHY
               </span>
-              <h3 className="text-2xl sm:text-3xl font-bold font-display text-white tracking-tight">
+              <h3 className="text-2xl sm:text-3xl font-bold font-display text-[var(--theme-text)] tracking-tight">
                 Crafting Scalable Code &amp; Reliable Infrastructure
               </h3>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
+              <p className="text-[var(--theme-text-secondary)] text-sm sm:text-base leading-relaxed font-sans">
                 {PROFILE_DATA.bio}
               </p>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans pt-1">
+              <p className="text-[var(--theme-text-secondary)] text-sm sm:text-base leading-relaxed font-sans pt-1">
                 {PROFILE_DATA.secondaryBio}
               </p>
             </div>
@@ -192,7 +195,7 @@ export const About: React.FC<AboutProps> = ({
             {/* Core Pillars */}
             <div className="space-y-4">
               <div className="flex items-center justify-between px-1">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--theme-text-muted)]">
                   // CORE FOCUS AREAS
                 </span>
                 <span className="text-xs font-mono text-[#60a5fa]">03 Disciplines</span>
@@ -204,23 +207,23 @@ export const About: React.FC<AboutProps> = ({
                   return (
                     <div
                       key={idx}
-                      className="p-5 sm:p-6 rounded-2xl bg-[#141519] border border-white/[0.08] hover:border-[#60a5fa]/40 transition-all duration-300 group hover:-translate-y-1 shadow-lg"
+                      className="p-5 sm:p-6 rounded-2xl bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[#60a5fa]/40 transition-all duration-300 group hover:-translate-y-1 shadow-[var(--theme-surface-shadow)] theme-transition"
                     >
                       <div className="flex items-start gap-4">
-                        <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-[#60a5fa] group-hover:bg-[#60a5fa] group-hover:text-black transition-colors shrink-0">
+                        <div className="p-3 rounded-xl bg-white/5 border border-[var(--theme-border-strong)] text-[#60a5fa] group-hover:bg-[#60a5fa] group-hover:text-black transition-colors shrink-0">
                           <Icon className="w-5 h-5" />
                         </div>
 
                         <div className="space-y-1.5">
                           <div className="flex items-center justify-between gap-2">
-                            <h4 className="font-display font-bold text-white text-base sm:text-lg group-hover:text-[#60a5fa] transition-colors">
+                            <h4 className="font-display font-bold text-[var(--theme-text)] text-base sm:text-lg group-hover:text-[#60a5fa] transition-colors">
                               {pillar.title}
                             </h4>
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-400 shrink-0">
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-[var(--theme-border-strong)] text-[var(--theme-text-muted)] shrink-0">
                               {pillar.tag}
                             </span>
                           </div>
-                          <p className="text-xs sm:text-sm text-slate-400 font-sans leading-relaxed">
+                          <p className="text-xs sm:text-sm text-[var(--theme-text-muted)] font-sans leading-relaxed">
                             {pillar.description}
                           </p>
                         </div>

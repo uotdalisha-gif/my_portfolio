@@ -5,10 +5,10 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-14 bg-[#08080a] border-t border-white/[0.08] text-xs font-mono text-slate-500">
+    <footer className="py-14 bg-[var(--theme-bg-footer)] border-t border-[var(--theme-border)] text-xs font-mono text-slate-500 theme-transition">
       <div className="container mx-auto px-6 max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2">
-          <span className="font-bold text-white font-display">dalisha.dev</span>
+          <span className="font-bold text-[var(--theme-text)] font-display">dalisha.dev</span>
           <span>— Clean code &amp; minimal modern engineering</span>
         </div>
         <div>

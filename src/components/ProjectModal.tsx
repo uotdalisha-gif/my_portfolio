@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { X, ExternalLink, RotateCw, Monitor, Code2, Github, CheckCircle2 } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { X, ExternalLink, RotateCw, Monitor, Code2, Github, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { ProjectItem } from '../types/portfolio';
 
 interface ProjectModalProps {
@@ -19,27 +19,84 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   const [activeTab, setActiveTab] = useState<'demo' | 'details'>('demo');
   const [iframeKey, setIframeKey] = useState(0);
   const [isLoadingIframe, setIsLoadingIframe] = useState(true);
+  const [iframeTimedOut, setIframeTimedOut] = useState(false);
+
+  const modalRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    if (!project) return;
+
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = 'hidden';
+    setActiveTab('demo');
+    setIsLoadingIframe(true);
+    setIframeTimedOut(false);
+
+    // Focus the modal dialog on open
+    requestAnimationFrame(() => {
+      const focusable = modalRef.current?.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable && focusable.length > 0) {
+        focusable[0].focus();
+      } else {
+        modalRef.current?.focus();
+      }
+    });
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusable = Array.from(
+          modalRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => el.offsetParent !== null);
+
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
-    if (project) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-      setActiveTab('demo');
-      setIsLoadingIframe(true);
-    }
+
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = 'auto';
       window.removeEventListener('keydown', handleKeyDown);
+      previousFocusRef.current?.focus();
     };
   }, [project, onClose]);
 
+  // Fallback timer if the embedded live demo takes too long or is blocked
+  useEffect(() => {
+    if (!project || activeTab !== 'demo' || !isLoadingIframe) return;
+    const timer = window.setTimeout(() => {
+      setIframeTimedOut(true);
+    }, 12000);
+    return () => window.clearTimeout(timer);
+  }, [project, activeTab, isLoadingIframe, iframeKey]);
+
   if (!project) return null;
+
+  const demoUrl = project.demoUrl || 'https://school-management-sys-inky.vercel.app/dashboard';
 
   const handleReload = () => {
     setIsLoadingIframe(true);
+    setIframeTimedOut(false);
     setIframeKey((prev) => prev + 1);
   };
 
@@ -52,11 +109,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="bg-[#111216] border border-white/10 rounded-3xl max-w-5xl w-full p-4 sm:p-7 shadow-2xl relative max-h-[95vh] overflow-y-auto text-slate-200 flex flex-col justify-between"
+        ref={modalRef}
+        tabIndex={-1}
+        className="bg-[var(--theme-surface)] border border-[var(--theme-border-strong)] rounded-3xl max-w-5xl w-full p-4 sm:p-7 shadow-2xl relative max-h-[95vh] overflow-y-auto text-[var(--theme-text)] flex flex-col justify-between focus:outline-none theme-transition"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header & Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/[0.08] mb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--theme-border)] mb-5">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="text-xs font-mono font-bold text-[#60a5fa] uppercase tracking-wider px-2 py-0.5 rounded bg-[#60a5fa]/10 border border-[#60a5fa]/20">
@@ -67,7 +126,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 Live Vercel Production
               </span>
             </div>
-            <h2 id="modal-project-title" className="text-2xl sm:text-3xl font-extrabold text-white font-display">
+            <h2 id="modal-project-title" className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)] font-display">
               {project.title}
             </h2>
           </div>
@@ -119,8 +178,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         {activeTab === 'demo' && (
           <div className="space-y-4">
             {/* Simulated Browser Bar */}
-            <div className="bg-[#181920] border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
-              <div className="bg-[#101115] px-4 py-2.5 border-b border-white/[0.08] flex items-center justify-between text-xs font-mono">
+            <div className="bg-[var(--theme-surface-elevated)] border border-[var(--theme-border-strong)] rounded-2xl overflow-hidden shadow-2xl theme-transition">
+              <div className="bg-[var(--theme-surface-subtle)] px-4 py-2.5 border-b border-[var(--theme-border)] flex items-center justify-between text-xs font-mono theme-transition">
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1.5">
                     <span className="w-3 h-3 rounded-full bg-red-500/70 inline-block" />
@@ -160,17 +219,52 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
               {/* Embedded Live Interactive iFrame */}
               <div className="relative w-full h-[520px] sm:h-[620px] bg-[#0c0d11]">
-                {isLoadingIframe && (
+                {isLoadingIframe && !iframeTimedOut && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0c0d11] text-slate-400 space-y-3 z-10">
                     <div className="w-8 h-8 rounded-full border-2 border-[#60a5fa] border-t-transparent animate-spin" />
                     <span className="text-xs font-mono">Connecting to live School Management System...</span>
                   </div>
                 )}
+                {iframeTimedOut && isLoadingIframe && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0c0d11] text-slate-300 p-6 text-center space-y-4 z-20">
+                    <AlertTriangle className="w-8 h-8 text-amber-400" />
+                    <div className="space-y-1 max-w-md">
+                      <p className="text-sm font-semibold text-white">Live preview is taking longer than expected</p>
+                      <p className="text-xs text-slate-400">
+                        Your network or browser may be blocking embedded frames. You can retry or open the deployed app directly.
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={handleReload}
+                        className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-mono font-semibold text-white transition-colors cursor-pointer"
+                      >
+                        Retry Embed
+                      </button>
+                      <a
+                        href={demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 rounded-xl bg-[#60a5fa] hover:bg-[#3b82f6] text-xs font-mono font-bold text-black transition-colors inline-flex items-center gap-1.5"
+                      >
+                        <span>Open in New Tab</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                )}
                 <iframe
                   key={iframeKey}
-                  src={project.demoUrl || 'https://school-management-sys-inky.vercel.app/dashboard'}
+                  src={demoUrl}
                   title={project.title}
-                  onLoad={() => setIsLoadingIframe(false)}
+                  onLoad={() => {
+                    setIsLoadingIframe(false);
+                    setIframeTimedOut(false);
+                  }}
+                  onError={() => {
+                    setIframeTimedOut(true);
+                  }}
                   className="w-full h-full border-0 rounded-b-2xl"
                   allow="fullscreen; clipboard-read; clipboard-write"
                   loading="lazy"

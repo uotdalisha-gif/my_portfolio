@@ -3,10 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍💻</text></svg>" />
+    <link rel="apple-touch-icon" href="/avatar.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#05050a" />
 
     <!-- Fonts: Clash Grotesk (display) & Satoshi (body) from Fontshare -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.fontshare.com" />
     <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@200,300,400,500,600,700&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet" />
 
     <!-- SEO Meta Tags -->
@@ -53,7 +56,19 @@
       }
     </script>
   </head>
-  <body class="bg-[#05050a] text-slate-100 antialiased selection:bg-[#3b66f5] selection:text-white">
+  <body class="bg-[var(--theme-bg-deep)] text-[var(--theme-text)] antialiased selection:bg-[#3b66f5] selection:text-white theme-transition">
+    <noscript>
+      <div style="max-width: 640px; margin: 4rem auto; padding: 2rem; font-family: system-ui, sans-serif; color: #f8fafc; background: #111216; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px;">
+        <h1 style="margin: 0 0 0.5rem;">Uot Dalisha (អ៊ួត ដាលីហ្សា)</h1>
+        <p style="margin: 0 0 1rem; color: #94a3b8;">IT Infrastructure Specialist &amp; Full-Stack Developer — Battambang, Cambodia</p>
+        <p style="margin: 0; font-size: 0.95rem;">
+          JavaScript is disabled in your browser. You can reach me at
+          <a href="mailto:uotdalisha@gmail.com" style="color: #60a5fa;">uotdalisha@gmail.com</a>,
+          <a href="https://github.com/uotdalisha-gif" style="color: #60a5fa;">GitHub</a>, or
+          <a href="https://t.me/satelr" style="color: #60a5fa;">Telegram</a>.
+        </p>
+      </div>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

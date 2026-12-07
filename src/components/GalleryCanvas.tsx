@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from 'react';
+import { startCanvasLoop } from '../utils/canvasLoop';
 
 interface Particle {
   x: number;
@@ -21,7 +22,6 @@ export const GalleryCanvas: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationFrameId: number;
     let particles: Particle[] = [];
 
     const colors = [
@@ -127,14 +127,12 @@ export const GalleryCanvas: React.FC = () => {
         ctx.fillStyle = `${p.color}${currentAlpha})`;
         ctx.fill();
       }
-
-      animationFrameId = requestAnimationFrame(render);
     };
 
-    render();
+    const stopLoop = startCanvasLoop(canvas, render);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      stopLoop();
       window.removeEventListener('resize', initParticles);
       if (parent) {
         parent.removeEventListener('mousemove', handleMouseMove);

@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from 'react';
+import { startCanvasLoop } from '../utils/canvasLoop';
 
 interface Node {
   x: number;
@@ -19,7 +20,6 @@ export const SkillsCanvas: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationFrameId: number;
     let nodes: Node[] = [];
 
     const initNodes = () => {
@@ -132,14 +132,12 @@ export const SkillsCanvas: React.FC = () => {
           }
         }
       }
-
-      animationFrameId = requestAnimationFrame(render);
     };
 
-    render();
+    const stopLoop = startCanvasLoop(canvas, render);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      stopLoop();
       window.removeEventListener('resize', initNodes);
       if (parent) {
         parent.removeEventListener('mousemove', handleMouseMove);

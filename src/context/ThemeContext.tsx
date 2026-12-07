@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { flushSync } from 'react-dom';
 
 type Theme = 'dark' | 'light';
 
@@ -12,6 +13,18 @@ const ThemeContext = createContext<ThemeContextType>({
   toggleTheme: () => {},
 });
 
+function applyThemeToRoot(nextTheme: Theme) {
+  const root = document.documentElement;
+  if (nextTheme === 'light') {
+    root.classList.add('light-theme');
+    root.classList.remove('dark');
+  } else {
+    root.classList.remove('light-theme');
+    root.classList.add('dark');
+  }
+  localStorage.setItem('portfolio-theme', nextTheme);
+}
+
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window !== 'undefined') {
@@ -23,20 +36,57 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return 'dark';
   });
 
+  const transitionTimerRef = useRef<number | null>(null);
+
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'light') {
-      root.classList.add('light-theme');
-      root.classList.remove('dark');
-    } else {
-      root.classList.remove('light-theme');
-      root.classList.add('dark');
-    }
-    localStorage.setItem('portfolio-theme', theme);
+    applyThemeToRoot(theme);
   }, [theme]);
 
+  useEffect(() => {
+    return () => {
+      if (transitionTimerRef.current !== null) {
+        window.clearTimeout(transitionTimerRef.current);
+      }
+    };
+  }, []);
+
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark';
+    const root = document.documentElement;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      applyThemeToRoot(nextTheme);
+      setTheme(nextTheme);
+      return;
+    }
+
+    root.classList.add('is-theme-changing');
+    if (transitionTimerRef.current !== null) {
+      window.clearTimeout(transitionTimerRef.current);
+    }
+    transitionTimerRef.current = window.setTimeout(() => {
+      root.classList.remove('is-theme-changing');
+      transitionTimerRef.current = null;
+    }, 350);
+
+    const docWithTransition = document as Document & {
+      startViewTransition?: (callback: () => void) => { finished: Promise<void> };
+    };
+
+    if (typeof docWithTransition.startViewTransition === 'function') {
+      docWithTransition.startViewTransition(() => {
+        applyThemeToRoot(nextTheme);
+        flushSync(() => {
+          setTheme(nextTheme);
+        });
+      });
+    } else {
+      applyThemeToRoot(nextTheme);
+      setTheme(nextTheme);
+    }
   };
 
   return (
@@ -47,4 +97,3 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 };
 
 export const useTheme = () => useContext(ThemeContext);
-

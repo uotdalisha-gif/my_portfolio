@@ -23,7 +23,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
     <section
       id="portfolio"
       ref={ref}
-      className="relative py-28 sm:py-32 bg-[#0a0a0a] text-slate-100 border-t border-white/[0.08] overflow-hidden"
+      className="relative py-28 sm:py-32 bg-[var(--theme-bg)] text-[var(--theme-text)] border-t border-[var(--theme-border)] overflow-hidden theme-transition"
     >
       {/* Interactive Isometric Architectural Blueprint Canvas */}
       <PortfolioCanvas />
@@ -31,16 +31,16 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
       <div className="container mx-auto px-6 max-w-6xl relative z-10 pointer-events-auto">
         {/* Header */}
         <div
-          className={`flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 border-b border-white/[0.08] pb-6 reveal-base ${
+          className={`flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 border-b border-[var(--theme-border)] pb-6 reveal-base ${
             isVisible ? 'reveal-active' : ''
           }`}
           style={{ transitionDelay: '0.1s' }}
         >
           <div>
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 block mb-1">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--theme-text-muted)] block mb-1">
               // PRODUCTION WORKS &amp; CASE STUDIES
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black font-display tracking-tight text-white">
+            <h2 className="text-3xl sm:text-5xl font-black font-display tracking-tight text-[var(--theme-text)]">
               PORTFOLIO <span className="text-[#60a5fa]">//</span> PROJECTS
             </h2>
           </div>
@@ -75,7 +75,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
 
         {/* Verified Academic & Professional Certifications (Directly Under Project) */}
         <div
-          className={`mt-20 pt-16 border-t border-white/[0.08] reveal-base ${
+          className={`mt-20 pt-16 border-t border-[var(--theme-border)] reveal-base ${
             isVisible ? 'reveal-active' : ''
           }`}
           style={{ transitionDelay: '0.25s' }}
@@ -85,12 +85,12 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#60a5fa] block mb-1">
                 // VERIFIED HONORS &amp; QUALIFICATIONS
               </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight text-white flex items-center gap-2.5">
+              <h3 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight text-[var(--theme-text)] flex items-center gap-2.5">
                 <ShieldCheck className="w-6 h-6 text-[#60a5fa]" />
                 <span>Academic Certifications &amp; Credentials</span>
               </h3>
             </div>
-            <span className="text-xs font-mono text-slate-400">
+            <span className="text-xs font-mono text-[var(--theme-text-muted)]">
               04 Verified Academic Milestones
             </span>
           </div>
@@ -101,7 +101,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                 key={cert.id}
                 onMouseEnter={() => onCursorEnter?.('CERT', 'hover')}
                 onMouseLeave={onCursorLeave}
-                className="p-6 rounded-2xl bg-[#141519] border border-white/[0.08] hover:border-[#60a5fa]/40 transition-all duration-300 shadow-xl flex flex-col justify-between group hover:-translate-y-1"
+                className="p-6 rounded-2xl bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[#60a5fa]/40 transition-all duration-300 shadow-[var(--theme-surface-shadow)] flex flex-col justify-between group hover:-translate-y-1 theme-transition"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -114,7 +114,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                     </span>
                   </div>
 
-                  <h4 className="font-display font-bold text-base sm:text-lg text-white group-hover:text-[#60a5fa] transition-colors leading-snug">
+                  <h4 className="font-display font-bold text-base sm:text-lg text-[var(--theme-text)] group-hover:text-[#60a5fa] transition-colors leading-snug">
                     {cert.title}
                   </h4>
 

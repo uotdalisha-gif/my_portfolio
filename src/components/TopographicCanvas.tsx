@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from 'react';
+import { startCanvasLoop } from '../utils/canvasLoop';
 
 export const TopographicCanvas: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -9,8 +10,6 @@ export const TopographicCanvas: React.FC = () => {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-
-    let animationFrameId: number;
 
     const handleResize = () => {
       if (!canvas.parentElement) return;
@@ -83,14 +82,12 @@ export const TopographicCanvas: React.FC = () => {
         }
         ctx.stroke();
       }
-
-      animationFrameId = requestAnimationFrame(render);
     };
 
-    render();
+    const stopLoop = startCanvasLoop(canvas, render);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      stopLoop();
       window.removeEventListener('resize', handleResize);
       if (parent) {
         parent.removeEventListener('mousemove', handleMouseMove);

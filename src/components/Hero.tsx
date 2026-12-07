@@ -25,7 +25,7 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="home"
-      className="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden bg-[#0a0a0a]"
+      className="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden bg-[var(--theme-bg)] theme-transition"
     >
       {/* Soft ambient radial glows — large, slow-drifting, 5–8% opacity */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -47,13 +47,13 @@ export const Hero: React.FC<HeroProps> = ({
             
             {/* Status Pill */}
             <div
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#161616] border border-white/10 shadow-sm transition-all duration-700 ease-out ${
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--theme-surface-2)] border border-[var(--theme-border-strong)] shadow-sm transition-all duration-700 ease-out theme-transition ${
                 mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
               }`}
               style={{ transitionDelay: '0.1s' }}
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" aria-hidden="true" />
-              <span className="text-xs font-mono font-medium tracking-wide text-slate-300">
+              <span className="text-xs font-mono font-medium tracking-wide text-[var(--theme-text-secondary)]">
                 AVAILABLE FOR OPPORTUNITIES
               </span>
               <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#60a5fa]/20 text-[#60a5fa] uppercase font-bold">
@@ -68,10 +68,10 @@ export const Hero: React.FC<HeroProps> = ({
               }`}
               style={{ transitionDelay: '0.2s' }}
             >
-              <h1 className="text-white font-bold tracking-tight font-display leading-[1.05] text-[clamp(3rem,7vw,6rem)]" style={{ letterSpacing: '-0.02em' }}>
-                <ScrambleText text={PROFILE_DATA.name} className="text-white" speed={30} />
+              <h1 className="text-[var(--theme-text)] font-bold tracking-tight font-display leading-[1.05] text-[clamp(3rem,7vw,6rem)]" style={{ letterSpacing: '-0.02em' }}>
+                <ScrambleText text={PROFILE_DATA.name} className="text-[var(--theme-text)]" speed={30} />
               </h1>
-              <h2 className="text-[clamp(1.5rem,3.5vw,2.75rem)] font-bold text-slate-400 tracking-tight font-display">
+              <h2 className="text-[clamp(1.5rem,3.5vw,2.75rem)] font-bold text-[var(--theme-text-muted)] tracking-tight font-display">
                 IT Specialist <span className="text-[#60a5fa]">&amp;</span> Developer
               </h2>
             </div>
@@ -86,7 +86,7 @@ export const Hero: React.FC<HeroProps> = ({
               <p className="font-mono text-xs sm:text-sm text-[#60a5fa] font-medium tracking-wide">
                 &lt;<ScrambleText text={PROFILE_DATA.subheadline} speed={15} /> /&gt;
               </p>
-              <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl font-normal">
+              <p className="text-[var(--theme-text-secondary)] text-base sm:text-lg leading-relaxed max-w-xl font-normal">
                 {PROFILE_DATA.bio}
               </p>
             </div>
@@ -103,7 +103,7 @@ export const Hero: React.FC<HeroProps> = ({
                   key={tech}
                   onMouseEnter={() => onCursorEnter?.(tech, 'hover')}
                   onMouseLeave={onCursorLeave}
-                  className="px-3 py-1 rounded-full text-xs font-mono bg-[#161616] border border-white/10 text-slate-300 hover:border-[#60a5fa] hover:text-white transition-all cursor-default"
+                  className="px-3 py-1 rounded-full text-xs font-mono bg-[var(--theme-surface-2)] border border-[var(--theme-border-strong)] text-[var(--theme-text-secondary)] hover:border-[#60a5fa] hover:text-[var(--theme-text)] transition-all cursor-default theme-transition"
                 >
                   #{tech}
                 </span>
@@ -133,7 +133,7 @@ export const Hero: React.FC<HeroProps> = ({
                 onClick={() => onNavigate('contact')}
                 onMouseEnter={() => onCursorEnter?.('CONTACT', 'hover')}
                 onMouseLeave={onCursorLeave}
-                className="px-6 py-3 rounded-xl bg-[#161616] hover:bg-[#202020] text-white font-medium text-sm flex items-center gap-2 border border-white/10 hover:border-white/30 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                className="px-6 py-3 rounded-xl bg-[var(--theme-surface-2)] hover:opacity-90 text-[var(--theme-text)] font-medium text-sm flex items-center gap-2 border border-[var(--theme-border-strong)] hover:border-[#60a5fa]/40 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 theme-transition"
               >
                 <span>Get in Touch</span>
               </button>

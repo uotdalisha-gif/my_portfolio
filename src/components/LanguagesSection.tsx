@@ -26,7 +26,7 @@ export const LanguagesSection: React.FC<LanguagesSectionProps> = ({
     <section
       id="languages"
       ref={ref}
-      className="relative py-14 sm:py-18 bg-[#0a0a0c] text-slate-100 border-t border-white/[0.08] overflow-hidden"
+      className="relative py-14 sm:py-18 bg-[var(--theme-bg)] text-[var(--theme-text)] border-t border-[var(--theme-border)] overflow-hidden theme-transition"
     >
       {/* Interactive Global Linguistic Frequency Wave Canvas */}
       <LanguagesCanvas />
@@ -34,21 +34,21 @@ export const LanguagesSection: React.FC<LanguagesSectionProps> = ({
       <div className="container mx-auto px-6 max-w-4xl relative z-10 pointer-events-auto">
         {/* Compact Section Header */}
         <div
-          className={`flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3 border-b border-white/[0.08] pb-4 reveal-base ${
+          className={`flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3 border-b border-[var(--theme-border)] pb-4 reveal-base ${
             isVisible ? 'reveal-active' : ''
           }`}
           style={{ transitionDelay: '0.1s' }}
         >
           <div>
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 block mb-1">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--theme-text-muted)] block mb-1">
               // COMMUNICATION &amp; FLUENCY
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight font-display text-white flex items-center gap-2.5">
+            <h2 className="text-2xl sm:text-3xl font-black tracking-tight font-display text-[var(--theme-text)] flex items-center gap-2.5">
               <Languages className="w-5 h-5 sm:w-6 sm:h-6 text-[#60a5fa] shrink-0" />
               <span>Languages <span className="text-[#60a5fa]">//</span> Proficiency</span>
             </h2>
           </div>
-          <p className="text-xs font-mono text-slate-400 sm:text-right max-w-xs">
+          <p className="text-xs font-mono text-[var(--theme-text-muted)] sm:text-right max-w-xs">
             Bilingual fluency for local engineering and international collaboration.
           </p>
         </div>
@@ -64,7 +64,7 @@ export const LanguagesSection: React.FC<LanguagesSectionProps> = ({
                 key={lang.language}
                 onMouseEnter={() => onCursorEnter?.(lang.language.toUpperCase(), 'hover')}
                 onMouseLeave={onCursorLeave}
-                className={`p-5 rounded-2xl bg-[#121316] border border-white/[0.08] hover:border-[#60a5fa]/40 transition-all duration-300 shadow-md flex flex-col justify-between group hover:-translate-y-1 reveal-base ${
+                className={`p-5 rounded-2xl bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[#60a5fa]/40 transition-all duration-300 shadow-[var(--theme-surface-shadow)] flex flex-col justify-between group hover:-translate-y-1 reveal-base theme-transition ${
                   isVisible ? 'reveal-active' : ''
                 }`}
                 style={{ transitionDelay: `${0.12 * (idx + 1)}s` }}
@@ -73,7 +73,7 @@ export const LanguagesSection: React.FC<LanguagesSectionProps> = ({
                   {/* Card Header: Language, Native Script, Level Badge */}
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <div className="flex items-baseline gap-2">
-                      <h3 className="font-display font-bold text-lg sm:text-xl text-white tracking-tight">
+                      <h3 className="font-display font-bold text-lg sm:text-xl text-[var(--theme-text)] tracking-tight">
                         {lang.language}
                       </h3>
                       <span className="text-xs font-mono text-[#60a5fa]">

@@ -39,10 +39,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Sticky Nav */}
         <nav
           aria-label="Main Navigation"
-          className={`flex items-center justify-between px-4 sm:px-6 py-2 rounded-2xl transition-all duration-300 ${
+          className={`flex items-center justify-between px-4 sm:px-6 py-2 rounded-2xl border border-[var(--theme-border-strong)] theme-transition ${
             isScrolled
-              ? 'bg-[#0f1015]/90 backdrop-blur-md border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.65)]'
-              : 'bg-[#0f1015]/40 backdrop-blur-sm border border-white/10 shadow-[0_8px_24px_rgba(0,0,0,0.3)]'
+              ? 'bg-[var(--theme-nav-scrolled)] backdrop-blur-md shadow-[var(--theme-nav-shadow)]'
+              : 'bg-[var(--theme-nav-top)] backdrop-blur-sm shadow-[0_8px_24px_rgba(0,0,0,0.2)]'
           }`}
         >
           {/* Brand Logo */}
@@ -55,7 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="w-8 h-8 rounded-xl bg-white text-black font-serif italic text-base font-bold flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform select-none">
               D
             </div>
-            <span className="text-xs sm:text-sm font-display font-bold tracking-widest uppercase text-white group-hover:text-[#60a5fa] transition-colors">
+            <span className="text-xs sm:text-sm font-display font-bold tracking-widest uppercase text-[var(--theme-text)] group-hover:text-[#60a5fa] transition-colors">
               DALISHA
             </span>
           </button>
@@ -70,8 +70,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onMouseLeave={onCursorLeave}
                 className={`nav-link-underline transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#60a5fa] py-1 px-1 whitespace-nowrap cursor-pointer ${
                   activeSection === item.id
-                    ? 'text-white font-bold active'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'text-[var(--theme-text)] font-bold active'
+                    : 'text-[var(--theme-text-muted)] hover:text-[var(--theme-text)]'
                 }`}
               >
                 {item.label}
@@ -109,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onNavigate('contact')}
               onMouseEnter={() => onCursorEnter?.('HIRE', 'hover')}
               onMouseLeave={onCursorLeave}
-              className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-transparent hover:bg-white/5 border border-white/20 hover:border-[#60a5fa] hover:text-[#60a5fa] text-white text-xs font-bold tracking-wider uppercase transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa] cursor-pointer shrink-0"
+              className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-transparent hover:bg-white/5 border border-[var(--theme-border-strong)] hover:border-[#60a5fa] hover:text-[#60a5fa] text-[var(--theme-text)] text-xs font-bold tracking-wider uppercase transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa] cursor-pointer shrink-0 theme-transition"
             >
               Hire Me
             </button>
@@ -127,7 +127,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Dropdown */}
         {isMobileMenuOpen && (
-          <div className="md:hidden absolute top-16 left-0 right-0 p-3 bg-[#0f1015]/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl flex flex-col gap-1 text-xs font-bold tracking-wider uppercase z-50 animate-fadeIn">
+          <div className="md:hidden absolute top-16 left-0 right-0 p-3 bg-[var(--theme-nav-scrolled)] backdrop-blur-xl border border-[var(--theme-border-strong)] rounded-2xl shadow-2xl flex flex-col gap-1 text-xs font-bold tracking-wider uppercase z-50 animate-fadeIn theme-transition">
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
@@ -135,7 +135,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className={`px-3 py-2.5 text-left rounded-xl transition-all ${
                   activeSection === item.id
                     ? 'bg-white/10 text-[#60a5fa]'
-                    : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                    : 'text-[var(--theme-text-muted)] hover:bg-white/5 hover:text-[var(--theme-text)]'
                 }`}
               >
                 {item.label}

@@ -32,7 +32,7 @@ export const SkillCard: React.FC<SkillCardProps> = ({
     <article
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="group relative rounded-2xl border border-white/[0.08] bg-[#111214] p-4 sm:p-5 transition-all duration-300 ease-out hover:-translate-y-1.5 cursor-default flex flex-col justify-between select-none overflow-hidden h-full"
+      className="group relative rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-surface)] p-4 sm:p-5 transition-all duration-300 ease-out hover:-translate-y-1.5 cursor-default flex flex-col justify-between select-none overflow-hidden h-full shadow-[var(--theme-surface-shadow)] theme-transition"
       style={{
         boxShadow: isHovered
           ? `0 12px 28px -6px ${brandColor}25, 0 8px 12px -6px rgba(0, 0, 0, 0.6)`
@@ -53,7 +53,7 @@ export const SkillCard: React.FC<SkillCardProps> = ({
         <div className="flex items-center justify-between mb-4">
           {/* Technology Logo Container */}
           <div
-            className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border border-white/[0.08] bg-[#1a1b1e] transition-all duration-300 group-hover:scale-105"
+            className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] transition-all duration-300 group-hover:scale-105 theme-transition"
             style={{
               borderColor: isHovered ? `${brandColor}50` : undefined,
               boxShadow: isHovered ? `0 0 16px ${brandColor}30` : undefined
