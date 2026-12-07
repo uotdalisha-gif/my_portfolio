@@ -1,8 +1,8 @@
-import React from 'react';
-import { FileText, ArrowRight, Code2, Server, Palette, MapPin, GraduationCap, CheckCircle2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { FileText, ArrowRight, Code2, Server, Palette, MapPin, GraduationCap, CheckCircle2, ChevronDown } from 'lucide-react';
 import { ScrambleText } from './ScrambleText';
 import { TopographicCanvas } from './TopographicCanvas';
-import { PROFILE_DATA } from '../data/portfolioData';
+import { PROFILE_DATA, PROJECTS_DATA, CERTIFICATIONS_DATA, LANGUAGES_DATA } from '../data/portfolioData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 interface AboutProps {
@@ -13,26 +13,39 @@ interface AboutProps {
 
 const CORE_PILLARS = [
   {
+    number: '01',
     icon: Code2,
     title: 'Full-Stack Software Engineering',
     tag: 'DEVELOPMENT',
     description:
-      'Engineering modern component architectures with React 18, TypeScript, and Next.js. Designing robust relational databases (PostgreSQL, MySQL) and deploying scalable cloud applications with production reliability.'
+      'Engineering modern component architectures with React 18, TypeScript, and Next.js. Designing robust relational databases (PostgreSQL, MySQL) and deploying scalable cloud applications with production reliability.',
+    deliverables: ['React + TypeScript SPAs', 'PostgreSQL / MySQL Schemas', 'Vercel Cloud Deployments']
   },
   {
+    number: '02',
     icon: Server,
     title: 'Systems & Enterprise Infrastructure',
     tag: 'SYSTEMS / NETWORKING',
     description:
-      'Configuring multi-server enterprise environments: Active Directory Domain Services (AD DS), Group Policy Objects (GPO), DFS Namespaces with automated replication, and virtualization topologies in VMware labs.'
+      'Configuring multi-server enterprise environments: Active Directory Domain Services (AD DS), Group Policy Objects (GPO), DFS Namespaces with automated replication, and virtualization topologies in VMware labs.',
+    deliverables: ['AD DS & GPO Administration', 'DFS Namespace Replication', 'VMware Multi-Server Labs']
   },
   {
+    number: '03',
     icon: Palette,
     title: 'User-Centric UI/UX & Design Systems',
     tag: 'DESIGN & ACCESSIBILITY',
     description:
-      'Bridging technical logic with aesthetic craftsmanship. Building responsive interfaces with utility-first Tailwind CSS, custom design systems, and wireframing user journeys with clean brutalist principles.'
+      'Bridging technical logic with aesthetic craftsmanship. Building responsive interfaces with utility-first Tailwind CSS, custom design systems, and wireframing user journeys with clean brutalist principles.',
+    deliverables: ['Responsive Design Systems', 'WCAG Keyboard & Motion A11y', 'Interactive Canvas & Motion']
   }
+];
+
+const HIGHLIGHTS = [
+  { value: '4th Yr', label: 'CS Senior @ BBU' },
+  { value: String(PROJECTS_DATA.length).padStart(2, '0'), label: 'Live Production App' },
+  { value: String(CERTIFICATIONS_DATA.length).padStart(2, '0'), label: 'Verified Credentials' },
+  { value: String(LANGUAGES_DATA.length).padStart(2, '0'), label: 'Fluent Languages' }
 ];
 
 export const About: React.FC<AboutProps> = ({
@@ -41,6 +54,7 @@ export const About: React.FC<AboutProps> = ({
   onCursorLeave
 }) => {
   const { ref, isVisible } = useScrollReveal<HTMLElement>({ threshold: 0.1 });
+  const [openPillar, setOpenPillar] = useState<number>(0);
 
   return (
     <section
@@ -70,6 +84,28 @@ export const About: React.FC<AboutProps> = ({
           <p className="text-xs font-mono text-[var(--theme-text-muted)] max-w-sm sm:text-right">
             Computer Science student &amp; IT practitioner building resilient software and enterprise infrastructure.
           </p>
+        </div>
+
+        {/* Highlights Metric Strip (Real Verified Counts) */}
+        <div
+          className={`grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10 reveal-base ${
+            isVisible ? 'reveal-active' : ''
+          }`}
+          style={{ transitionDelay: '0.15s' }}
+        >
+          {HIGHLIGHTS.map((stat) => (
+            <div
+              key={stat.label}
+              className="p-4 sm:p-5 rounded-2xl bg-[var(--theme-surface)] border border-[var(--theme-border)] shadow-[var(--theme-surface-shadow)] theme-transition"
+            >
+              <div className="text-2xl sm:text-3xl font-black font-display text-[#60a5fa] leading-none">
+                {stat.value}
+              </div>
+              <div className="text-xs font-mono text-[var(--theme-text-muted)] mt-2">
+                {stat.label}
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Main Content Layout */}
@@ -192,42 +228,85 @@ export const About: React.FC<AboutProps> = ({
               </p>
             </div>
 
-            {/* Core Pillars */}
+            {/* Core Pillars — Interactive Expertise Accordion */}
             <div className="space-y-4">
               <div className="flex items-center justify-between px-1">
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--theme-text-muted)]">
-                  // CORE FOCUS AREAS
+                  // HOW I BRING IDEAS TO LIFE
                 </span>
                 <span className="text-xs font-mono text-[#60a5fa]">03 Disciplines</span>
               </div>
 
-              <div className="grid grid-cols-1 gap-4">
+              <div className="grid grid-cols-1 gap-3.5">
                 {CORE_PILLARS.map((pillar, idx) => {
                   const Icon = pillar.icon;
+                  const isOpen = openPillar === idx;
                   return (
                     <div
-                      key={idx}
-                      className="p-5 sm:p-6 rounded-2xl bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[#60a5fa]/40 transition-all duration-300 group hover:-translate-y-1 shadow-[var(--theme-surface-shadow)] theme-transition"
+                      key={pillar.number}
+                      className={`rounded-2xl bg-[var(--theme-surface)] border transition-all duration-300 shadow-[var(--theme-surface-shadow)] theme-transition ${
+                        isOpen ? 'border-[#60a5fa]/50' : 'border-[var(--theme-border)] hover:border-[#60a5fa]/30'
+                      }`}
                     >
-                      <div className="flex items-start gap-4">
-                        <div className="p-3 rounded-xl bg-white/5 border border-[var(--theme-border-strong)] text-[#60a5fa] group-hover:bg-[#60a5fa] group-hover:text-black transition-colors shrink-0">
-                          <Icon className="w-5 h-5" />
-                        </div>
-
-                        <div className="space-y-1.5">
-                          <div className="flex items-center justify-between gap-2">
-                            <h4 className="font-display font-bold text-[var(--theme-text)] text-base sm:text-lg group-hover:text-[#60a5fa] transition-colors">
+                      <button
+                        type="button"
+                        onClick={() => setOpenPillar(isOpen ? -1 : idx)}
+                        aria-expanded={isOpen}
+                        className="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa] rounded-2xl"
+                      >
+                        <div className="flex items-center gap-4 min-w-0">
+                          <div
+                            className={`p-3 rounded-xl border transition-colors shrink-0 ${
+                              isOpen
+                                ? 'bg-[#60a5fa] text-black border-[#60a5fa]'
+                                : 'bg-white/5 border-[var(--theme-border-strong)] text-[#60a5fa]'
+                            }`}
+                          >
+                            <Icon className="w-5 h-5" />
+                          </div>
+                          <div className="min-w-0">
+                            <span className="text-[10px] font-mono text-[#60a5fa] font-bold block">
+                              {pillar.number} · {pillar.tag}
+                            </span>
+                            <h4 className="font-display font-bold text-[var(--theme-text)] text-base sm:text-lg truncate">
                               {pillar.title}
                             </h4>
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-[var(--theme-border-strong)] text-[var(--theme-text-muted)] shrink-0">
-                              {pillar.tag}
-                            </span>
                           </div>
-                          <p className="text-xs sm:text-sm text-[var(--theme-text-muted)] font-sans leading-relaxed">
+                        </div>
+                        <ChevronDown
+                          className={`w-4 h-4 text-[var(--theme-text-muted)] shrink-0 transition-transform duration-300 ${
+                            isOpen ? 'rotate-180 text-[#60a5fa]' : ''
+                          }`}
+                        />
+                      </button>
+
+                      {isOpen && (
+                        <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 space-y-4 border-t border-[var(--theme-border)] mt-1">
+                          <p className="text-xs sm:text-sm text-[var(--theme-text-muted)] font-sans leading-relaxed pt-4">
                             {pillar.description}
                           </p>
+                          <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div className="flex flex-wrap gap-1.5">
+                              {pillar.deliverables.map((item) => (
+                                <span
+                                  key={item}
+                                  className="text-[10px] font-mono px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/5 border border-[var(--theme-border)] text-[var(--theme-text-secondary)]"
+                                >
+                                  {item}
+                                </span>
+                              ))}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => onNavigate('portfolio')}
+                              className="text-xs font-mono font-bold text-[#60a5fa] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                            >
+                              <span>Featured Proof</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
                   );
                 })}

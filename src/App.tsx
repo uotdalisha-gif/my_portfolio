@@ -3,7 +3,6 @@ import { ArrowUp } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { CustomCursor } from './components/CustomCursor';
-import { WelcomeLoader } from './components/WelcomeLoader';
 import { SpaceBackground } from './components/SpaceBackground';
 import { GrainOverlay } from './components/GrainOverlay';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
@@ -22,6 +21,7 @@ const ContactSection = lazy(() => import('./components/ContactSection').then((m)
 const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
 const ProjectModal = lazy(() => import('./components/ProjectModal').then((m) => ({ default: m.ProjectModal })));
 const ProjectDetailPage = lazy(() => import('./components/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage })));
+const CommandPalette = lazy(() => import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette })));
 
 const SectionFallback = () => (
   <div className="py-24 px-6 max-w-6xl mx-auto" aria-hidden="true">
@@ -36,6 +36,7 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [dedicatedProject, setDedicatedProject] = useState<ProjectItem | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -46,21 +47,16 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Check if loader was already shown this session
-  const [isLoaderActive, setIsLoaderActive] = useState(() => {
-    return typeof window !== 'undefined' ? !sessionStorage.getItem('loaderShown') : false;
-  });
-  const [contentVisible, setContentVisible] = useState(() => {
-    return typeof window !== 'undefined' ? !!sessionStorage.getItem('loaderShown') : true;
-  });
-
-  const handleLoaderComplete = () => {
-    setIsLoaderActive(false);
-    // 0.2s delay before fading in main content
-    setTimeout(() => {
-      setContentVisible(true);
-    }, 200);
-  };
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsCommandPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   // Sync with URL Hash for shareable deep links (e.g. #/project/ad-dfs-infra)
   useEffect(() => {
@@ -120,9 +116,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen text-[var(--theme-text)] font-sans selection:bg-[#60a5fa] selection:text-black antialiased overflow-x-hidden relative theme-transition">
-      {/* Welcome / Intro Loader Animation */}
-      {isLoaderActive && <WelcomeLoader onComplete={handleLoaderComplete} />}
-
       {/* Fixed Starfield Background */}
       <SpaceBackground />
 
@@ -132,16 +125,13 @@ export default function App() {
       <CustomCursor />
 
       {/* Main Portfolio Content */}
-      <div
-        className={`transition-opacity duration-500 ease-out ${
-          contentVisible ? 'opacity-100 visible' : 'opacity-0 invisible'
-        }`}
-      >
+      <div>
         <Navbar
           activeSection={activeSection}
           isMobileMenuOpen={isMobileMenuOpen}
           onNavigate={handleNavNavigate}
           onToggleMobileMenu={toggleMobileMenu}
+          onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
           onCursorEnter={(text, variant) => setCursorState(text, variant)}
           onCursorLeave={resetCursorState}
         />
@@ -220,13 +210,24 @@ export default function App() {
           </Suspense>
         )}
 
+        {isCommandPaletteOpen && (
+          <Suspense fallback={null}>
+            <CommandPalette
+              isOpen={isCommandPaletteOpen}
+              onClose={() => setIsCommandPaletteOpen(false)}
+              onNavigate={handleNavNavigate}
+              onOpenProject={(project) => setSelectedProject(project)}
+            />
+          </Suspense>
+        )}
+
         {/* Back-to-top button */}
         <button
           type="button"
           onClick={() => scrollToSection('home')}
           aria-label="Back to top"
           title="Back to top"
-          className={`fixed bottom-6 right-6 z-40 p-3 rounded-full bg-[var(--theme-surface)]/90 backdrop-blur-md border border-[var(--theme-border-strong)] text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] hover:border-[#60a5fa]/60 shadow-xl transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa] cursor-pointer theme-transition ${
+          className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-40 p-3 rounded-full bg-[var(--theme-surface)]/90 backdrop-blur-md border border-[var(--theme-border-strong)] text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] hover:border-[#60a5fa]/60 shadow-xl transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa] cursor-pointer theme-transition ${
             showBackToTop ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'
           }`}
         >

@@ -111,7 +111,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
       <div
         ref={modalRef}
         tabIndex={-1}
-        className="bg-[var(--theme-surface)] border border-[var(--theme-border-strong)] rounded-3xl max-w-5xl w-full p-4 sm:p-7 shadow-2xl relative max-h-[95vh] overflow-y-auto text-[var(--theme-text)] flex flex-col justify-between focus:outline-none theme-transition"
+        className="bg-[var(--theme-surface)] border border-[var(--theme-border-strong)] rounded-3xl max-w-5xl w-full p-4 sm:p-7 shadow-2xl relative max-h-[92dvh] overflow-y-auto text-[var(--theme-text)] flex flex-col justify-between focus:outline-none theme-transition"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header & Controls */}
@@ -174,6 +174,46 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </div>
         </div>
 
+        {/* Always-visible Outcomes, Live Demo & GitHub Summary Bar */}
+        <div className="mb-4 p-3 sm:p-3.5 rounded-2xl bg-black/5 dark:bg-white/[0.03] border border-[var(--theme-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
+            <p className="text-xs font-mono text-[var(--theme-text-secondary)] truncate sm:whitespace-normal">
+              <span className="font-bold text-[var(--theme-text)]">Outcome:</span> {project.metrics}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {project.demoUrl && (
+              <span className="px-2.5 py-1 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 font-mono text-xs">
+                Demo Pwd: <strong className="select-all text-amber-200">admin123</strong>
+              </span>
+            )}
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-xl bg-[#60a5fa] hover:bg-[#3b82f6] text-black font-mono text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+              >
+                <span>Live Demo</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-[var(--theme-border-strong)] text-[var(--theme-text)] font-mono text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub</span>
+              </a>
+            )}
+          </div>
+        </div>
+
         {/* Tab 1: Live Interactive In-App Demo Frame */}
         {activeTab === 'demo' && (
           <div className="space-y-4">
@@ -218,7 +258,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </div>
 
               {/* Embedded Live Interactive iFrame */}
-              <div className="relative w-full h-[520px] sm:h-[620px] bg-[#0c0d11]">
+              <div className="relative w-full h-[54dvh] sm:h-[620px] bg-[#0c0d11]">
                 {isLoadingIframe && !iframeTimedOut && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0c0d11] text-slate-400 space-y-3 z-10">
                     <div className="w-8 h-8 rounded-full border-2 border-[#60a5fa] border-t-transparent animate-spin" />
@@ -273,7 +313,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             </div>
 
             <p className="text-xs font-mono text-slate-400 text-center">
-              💡 You can click and interact with the live deployed application directly inside this frame without leaving your portfolio.
+              💡 Tip: Use password <code className="px-1.5 py-0.5 rounded bg-white/10 text-amber-300 font-bold select-all">admin123</code> to log in and explore the live School Management System demo.
             </p>
           </div>
         )}

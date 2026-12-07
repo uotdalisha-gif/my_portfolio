@@ -43,8 +43,6 @@ export const SpaceBackground: React.FC = () => {
     let nextShootingStarAt = performance.now() + 3500 + Math.random() * 5000;
 
     // Offscreen sprites rebuilt only on resize
-    let moonSprite: HTMLCanvasElement | null = null;
-    let moonSpriteSize = 0;
     let lightBgCache: HTMLCanvasElement | null = null;
     let lightBgLoaded = false;
 
@@ -60,79 +58,13 @@ export const SpaceBackground: React.FC = () => {
         stars.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          radius: Math.random() * 1.4 + 0.4,
+          radius: Math.random() * 1.2 + 0.35,
           depth: Math.random() * 0.8 + 0.2,
-          baseAlpha: Math.random() * 0.6 + 0.25,
+          baseAlpha: Math.random() * 0.32 + 0.12,
           twinkleSpeed: Math.random() * 0.025 + 0.008,
           twinklePhase: Math.random() * Math.PI * 2
         });
       }
-    };
-
-    const buildMoonSprite = () => {
-      const r = Math.min(width, height) * 0.09;
-      const logicalSize = Math.ceil(r * 3.2);
-      moonSpriteSize = logicalSize;
-
-      const offscreen = document.createElement('canvas');
-      offscreen.width = Math.ceil(logicalSize * dpr);
-      offscreen.height = Math.ceil(logicalSize * dpr);
-      const mctx = offscreen.getContext('2d');
-      if (!mctx) return;
-
-      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const cx = logicalSize / 2;
-      const cy = logicalSize / 2;
-
-      // Soft blue halo fading out to 1.5x radius
-      const halo = mctx.createRadialGradient(cx, cy, r * 0.85, cx, cy, r * 1.5);
-      halo.addColorStop(0, 'rgba(190, 215, 255, 0.32)');
-      halo.addColorStop(0.55, 'rgba(190, 215, 255, 0.1)');
-      halo.addColorStop(1, 'rgba(190, 215, 255, 0)');
-      mctx.fillStyle = halo;
-      mctx.beginPath();
-      mctx.arc(cx, cy, r * 1.5, 0, Math.PI * 2);
-      mctx.fill();
-
-      // Pale cold disc lit from upper left
-      const disc = mctx.createRadialGradient(
-        cx - r * 0.35,
-        cy - r * 0.35,
-        r * 0.1,
-        cx,
-        cy,
-        r
-      );
-      disc.addColorStop(0, '#f8fbff');
-      disc.addColorStop(0.55, '#dde6f2');
-      disc.addColorStop(1, '#b9c6d8');
-      mctx.fillStyle = disc;
-      mctx.beginPath();
-      mctx.arc(cx, cy, r, 0, Math.PI * 2);
-      mctx.fill();
-
-      // Five craters clipped to the disc
-      mctx.save();
-      mctx.beginPath();
-      mctx.arc(cx, cy, r, 0, Math.PI * 2);
-      mctx.clip();
-
-      const craters = [
-        { dx: -0.32, dy: -0.18, cr: 0.16 },
-        { dx: 0.24, dy: -0.28, cr: 0.12 },
-        { dx: 0.35, dy: 0.22, cr: 0.2 },
-        { dx: -0.12, dy: 0.36, cr: 0.14 },
-        { dx: 0.05, dy: 0.04, cr: 0.09 }
-      ];
-      mctx.fillStyle = 'rgba(120, 135, 160, 0.22)';
-      for (const c of craters) {
-        mctx.beginPath();
-        mctx.arc(cx + c.dx * r, cy + c.dy * r, c.cr * r, 0, Math.PI * 2);
-        mctx.fill();
-      }
-      mctx.restore();
-
-      moonSprite = offscreen;
     };
 
     const buildLightBgCache = () => {
@@ -188,7 +120,6 @@ export const SpaceBackground: React.FC = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       initStars();
-      buildMoonSprite();
       buildLightBgCache();
 
       if (motionQuery.matches || !isRunning) {
@@ -198,19 +129,11 @@ export const SpaceBackground: React.FC = () => {
 
     const drawDarkFrame = (now: number) => {
       const grad = ctx.createLinearGradient(0, 0, 0, height);
-      grad.addColorStop(0, '#03040d');
-      grad.addColorStop(0.55, '#050816');
-      grad.addColorStop(1, '#020308');
+      grad.addColorStop(0, '#020208');
+      grad.addColorStop(0.55, '#03050e');
+      grad.addColorStop(1, '#010105');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);
-
-      // Moon sprite after background and before stars
-      if (moonSprite) {
-        const moonX = width * 0.78;
-        const moonY = height * 0.2;
-        const half = moonSpriteSize / 2;
-        ctx.drawImage(moonSprite, moonX - half, moonY - half, moonSpriteSize, moonSpriteSize);
-      }
 
       // Twinkling stars with scroll parallax
       for (let i = 0; i < stars.length; i++) {
@@ -226,7 +149,7 @@ export const SpaceBackground: React.FC = () => {
 
         ctx.beginPath();
         ctx.arc(s.x, drawY, s.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(226, 232, 240, ${alpha})`;
+        ctx.fillStyle = `rgba(203, 213, 225, ${alpha})`;
         ctx.fill();
       }
 
@@ -250,7 +173,7 @@ export const SpaceBackground: React.FC = () => {
           shootingStar.life += 1;
 
           const progress = shootingStar.life / shootingStar.maxLife;
-          const opacity = Math.sin(progress * Math.PI) * 0.85;
+          const opacity = Math.sin(progress * Math.PI) * 0.5;
           const norm = Math.hypot(shootingStar.vx, shootingStar.vy) || 1;
           const tailX = shootingStar.x - (shootingStar.vx / norm) * shootingStar.length;
           const tailY = shootingStar.y - (shootingStar.vy / norm) * shootingStar.length;

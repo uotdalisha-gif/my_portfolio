@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
+import { RotateCw } from 'lucide-react';
 import { useLanyardPhysics } from '../hooks/useLanyardPhysics';
 import { PROFILE_DATA } from '../data/portfolioData';
 
@@ -20,6 +21,43 @@ export const LanyardCard: React.FC<LanyardCardProps> = ({
     handlePointerMove,
     handlePointerUp
   } = useLanyardPhysics();
+
+  const [isColorLocked, setIsColorLocked] = useState(false);
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [revealPos, setRevealPos] = useState({ x: 50, y: 50, active: false });
+  const pointerDownPos = useRef<{ x: number; y: number } | null>(null);
+
+  const onCardPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    pointerDownPos.current = { x: e.clientX, y: e.clientY };
+    handlePointerDown(e);
+  };
+
+  const onCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setRevealPos({ x, y, active: true });
+    handlePointerMove(e);
+  };
+
+  const onCardPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (pointerDownPos.current) {
+      const dist = Math.hypot(
+        e.clientX - pointerDownPos.current.x,
+        e.clientY - pointerDownPos.current.y
+      );
+      if (dist < 6 && !(e.target as HTMLElement).closest('button')) {
+        setIsColorLocked((prev) => !prev);
+      }
+      pointerDownPos.current = null;
+    }
+    handlePointerUp(e);
+  };
+
+  const onCardPointerLeave = () => {
+    setRevealPos((prev) => ({ ...prev, active: false }));
+    onCursorLeave?.();
+  };
 
   return (
     <div className="relative flex flex-col items-center select-none pt-10">
@@ -64,34 +102,85 @@ export const LanyardCard: React.FC<LanyardCardProps> = ({
       {/* Interactive Draggable ID Card (Clean White Border, Dark Portrait Slot) */}
       <div
         ref={cardRef}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
+        onPointerDown={onCardPointerDown}
+        onPointerMove={onCardPointerMove}
+        onPointerUp={onCardPointerUp}
         onPointerCancel={handlePointerUp}
         onMouseEnter={() => onCursorEnter?.('DRAG', 'drag')}
-        onMouseLeave={() => onCursorLeave?.()}
+        onMouseLeave={onCardPointerLeave}
         style={{ transformOrigin: 'top center' }}
         className="relative z-10 w-64 sm:w-72 bg-[#ebecef] text-slate-900 rounded-3xl p-3 sm:p-3.5 shadow-[0_25px_60px_-10px_rgba(0,0,0,0.9)] border-[5px] border-white transition-none group touch-none cursor-grab active:cursor-grabbing will-change-transform"
       >
-        {/* Lanyard punch hole */}
-        <div className="w-10 h-2 bg-slate-400/80 rounded-full mx-auto mb-2.5 shadow-inner" />
+        {/* Lanyard punch hole + Flip button */}
+        <div className="relative flex items-center justify-center mb-2.5">
+          <div className="w-10 h-2 bg-slate-400/80 rounded-full shadow-inner" />
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsFlipped((prev) => !prev);
+            }}
+            aria-label={isFlipped ? 'Show front of ID badge' : 'Flip ID badge to back'}
+            title={isFlipped ? 'Show portrait' : 'Flip badge'}
+            className="absolute right-0 p-1 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-black/5 transition-colors cursor-pointer"
+          >
+            <RotateCw className="w-3.5 h-3.5" />
+          </button>
+        </div>
 
-        {/* Card Photo / Placeholder Slot */}
+        {/* Card Photo / Monogram Back */}
         <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-[#0c0d12] border border-black/40 flex items-center justify-center shadow-inner pointer-events-none select-none">
-          {PROFILE_DATA.avatarUrl ? (
-            <img
-              src={PROFILE_DATA.avatarUrl}
-              alt="Portrait of Uot Dalisha"
-              width={288}
-              height={384}
-              decoding="async"
-              fetchPriority="high"
-              draggable={false}
-              className="w-full h-full object-cover grayscale contrast-110 pointer-events-none select-none"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-            />
+          {isFlipped ? (
+            <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#12131a] via-[#0c0d12] to-[#08090d] text-white space-y-4">
+              <div className="w-16 h-16 rounded-2xl bg-white text-black font-serif italic text-3xl font-bold flex items-center justify-center shadow-lg">
+                D
+              </div>
+              <div className="space-y-1">
+                <p className="text-sm font-display font-bold tracking-wider uppercase">{PROFILE_DATA.name}</p>
+                <p className="text-[11px] font-mono text-[#60a5fa]">IT Specialist &amp; Developer</p>
+              </div>
+              <div className="pt-2 border-t border-white/10 w-full text-[10px] font-mono text-slate-400 space-y-0.5">
+                <p>Build Bright University</p>
+                <p>Battambang, Cambodia</p>
+              </div>
+            </div>
+          ) : PROFILE_DATA.avatarUrl ? (
+            <>
+              {/* Base grayscale portrait */}
+              <img
+                src={PROFILE_DATA.avatarUrl}
+                alt="Portrait of Uot Dalisha"
+                width={288}
+                height={384}
+                decoding="async"
+                fetchPriority="high"
+                draggable={false}
+                className="w-full h-full object-cover grayscale contrast-110 pointer-events-none select-none"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
+              {/* Cursor-reactive (or click-locked) color reveal layer */}
+              <img
+                src={PROFILE_DATA.avatarUrl}
+                alt=""
+                aria-hidden="true"
+                width={288}
+                height={384}
+                decoding="async"
+                draggable={false}
+                className="absolute inset-0 w-full h-full object-cover contrast-105 pointer-events-none select-none transition-opacity duration-200"
+                style={{
+                  opacity: isColorLocked || revealPos.active ? 1 : 0,
+                  maskImage: isColorLocked
+                    ? 'none'
+                    : `radial-gradient(circle 85px at ${revealPos.x}% ${revealPos.y}%, black 0%, transparent 100%)`,
+                  WebkitMaskImage: isColorLocked
+                    ? 'none'
+                    : `radial-gradient(circle 85px at ${revealPos.x}% ${revealPos.y}%, black 0%, transparent 100%)`
+                }}
+              />
+            </>
           ) : (
             <div className="flex flex-col items-center justify-center text-slate-500 space-y-2 p-4 text-center pointer-events-none select-none">
               <div className="w-16 h-16 rounded-full border-2 border-dashed border-slate-700 flex items-center justify-center">
@@ -107,12 +196,16 @@ export const LanyardCard: React.FC<LanyardCardProps> = ({
           {/* Subtle bottom tag */}
           <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-mono text-white/80 pointer-events-none select-none">
             <span className="tracking-widest uppercase font-bold text-white drop-shadow">DALISHA</span>
-            <span className="bg-black/60 px-2 py-0.5 rounded border border-white/10 backdrop-blur-sm">ID: BBU-2026</span>
+            <span className="bg-black/60 px-2 py-0.5 rounded border border-white/10 backdrop-blur-sm">
+              {isColorLocked ? 'COLOR: LOCKED' : 'ID: BBU-2026'}
+            </span>
           </div>
         </div>
 
         <div className="text-center mt-2">
-          <span className="text-[10px] font-mono text-slate-500">⚡ Drag or toss badge</span>
+          <span className="text-[10px] font-mono text-slate-500">
+            ⚡ Drag badge · Click to {isColorLocked ? 'unlock' : 'lock'} color
+          </span>
         </div>
       </div>
     </div>

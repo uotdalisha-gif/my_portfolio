@@ -10,22 +10,38 @@ interface HeroProps {
   onCursorLeave?: () => void;
 }
 
+const ROTATING_ROLES = [
+  'IT Infrastructure Specialist',
+  'Computer Science Senior',
+  'Full-Stack Developer',
+  'Systems Builder'
+];
+
 export const Hero: React.FC<HeroProps> = ({
   onNavigate,
   onCursorEnter,
   onCursorLeave
 }) => {
   const [mounted, setMounted] = useState(false);
+  const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
     const t = setTimeout(() => setMounted(true), 100);
     return () => clearTimeout(t);
   }, []);
 
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const interval = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROTATING_ROLES.length);
+    }, 2800);
+    return () => window.clearInterval(interval);
+  }, []);
+
   return (
     <section
       id="home"
-      className="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden bg-[var(--theme-bg)] theme-transition"
+      className="relative min-h-[100dvh] pt-24 sm:pt-28 pb-16 flex items-center justify-center overflow-hidden bg-[var(--theme-bg)] theme-transition"
     >
       {/* Soft ambient radial glows — large, slow-drifting, 5–8% opacity */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -71,8 +87,10 @@ export const Hero: React.FC<HeroProps> = ({
               <h1 className="text-[var(--theme-text)] font-bold tracking-tight font-display leading-[1.05] text-[clamp(3rem,7vw,6rem)]" style={{ letterSpacing: '-0.02em' }}>
                 <ScrambleText text={PROFILE_DATA.name} className="text-[var(--theme-text)]" speed={30} />
               </h1>
-              <h2 className="text-[clamp(1.5rem,3.5vw,2.75rem)] font-bold text-[var(--theme-text-muted)] tracking-tight font-display">
-                IT Specialist <span className="text-[#60a5fa]">&amp;</span> Developer
+              <h2 className="text-[clamp(1.5rem,3.5vw,2.75rem)] font-bold text-[var(--theme-text-muted)] tracking-tight font-display flex flex-wrap items-baseline gap-x-2">
+                <span key={roleIndex} className="inline-block animate-fade-in-up">
+                  {ROTATING_ROLES[roleIndex]}
+                </span>
               </h2>
             </div>
 
