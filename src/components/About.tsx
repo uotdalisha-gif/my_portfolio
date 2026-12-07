@@ -1,55 +1,27 @@
 import React, { useState } from 'react';
-import { FileText, ArrowRight, Code2, Server, Palette, MapPin, GraduationCap, CheckCircle2, ChevronDown } from 'lucide-react';
+import { FileText, ArrowRight, MapPin, GraduationCap, CheckCircle2, ChevronDown } from 'lucide-react';
 import { ScrambleText } from './ScrambleText';
 import { TopographicCanvas } from './TopographicCanvas';
-import { PROFILE_DATA, PROJECTS_DATA, CERTIFICATIONS_DATA, LANGUAGES_DATA } from '../data/portfolioData';
+import { PROFILE_DATA, PROJECTS_DATA, CERTIFICATIONS_DATA, LANGUAGES_DATA, CORE_PILLARS } from '../data/portfolioData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 interface AboutProps {
   onNavigate: (id: string) => void;
+  onOpenResume?: () => void;
   onCursorEnter?: (text: string, variant?: 'hover') => void;
   onCursorLeave?: () => void;
 }
 
-const CORE_PILLARS = [
-  {
-    number: '01',
-    icon: Code2,
-    title: 'Full-Stack Software Engineering',
-    tag: 'DEVELOPMENT',
-    description:
-      'Engineering modern component architectures with React 18, TypeScript, and Next.js. Designing robust relational databases (PostgreSQL, MySQL) and deploying scalable cloud applications with production reliability.',
-    deliverables: ['React + TypeScript SPAs', 'PostgreSQL / MySQL Schemas', 'Vercel Cloud Deployments']
-  },
-  {
-    number: '02',
-    icon: Server,
-    title: 'Systems & Enterprise Infrastructure',
-    tag: 'SYSTEMS / NETWORKING',
-    description:
-      'Configuring multi-server enterprise environments: Active Directory Domain Services (AD DS), Group Policy Objects (GPO), DFS Namespaces with automated replication, and virtualization topologies in VMware labs.',
-    deliverables: ['AD DS & GPO Administration', 'DFS Namespace Replication', 'VMware Multi-Server Labs']
-  },
-  {
-    number: '03',
-    icon: Palette,
-    title: 'User-Centric UI/UX & Design Systems',
-    tag: 'DESIGN & ACCESSIBILITY',
-    description:
-      'Bridging technical logic with aesthetic craftsmanship. Building responsive interfaces with utility-first Tailwind CSS, custom design systems, and wireframing user journeys with clean brutalist principles.',
-    deliverables: ['Responsive Design Systems', 'WCAG Keyboard & Motion A11y', 'Interactive Canvas & Motion']
-  }
-];
-
 const HIGHLIGHTS = [
-  { value: '4th Yr', label: 'CS Senior @ BBU' },
-  { value: String(PROJECTS_DATA.length).padStart(2, '0'), label: 'Live Production App' },
-  { value: String(CERTIFICATIONS_DATA.length).padStart(2, '0'), label: 'Verified Credentials' },
-  { value: String(LANGUAGES_DATA.length).padStart(2, '0'), label: 'Fluent Languages' }
+  { value: '4th Yr', label: 'CS Senior @ BBU', target: 'timeline' },
+  { value: String(PROJECTS_DATA.length).padStart(2, '0'), label: 'Live Production App', target: 'portfolio' },
+  { value: String(CERTIFICATIONS_DATA.length).padStart(2, '0'), label: 'Verified Credentials', target: 'portfolio' },
+  { value: String(LANGUAGES_DATA.length).padStart(2, '0'), label: 'Fluent Languages', target: 'languages' }
 ];
 
 export const About: React.FC<AboutProps> = ({
   onNavigate,
+  onOpenResume,
   onCursorEnter,
   onCursorLeave
 }) => {
@@ -75,14 +47,14 @@ export const About: React.FC<AboutProps> = ({
         >
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-[#60a5fa] font-bold block mb-1">
-              <ScrambleText text="// GET TO KNOW ME" speed={25} />
+              <ScrambleText text="// ABOUT ME" speed={25} />
             </span>
             <h2 className="text-3xl sm:text-5xl font-black text-[var(--theme-text)] tracking-tight font-display">
               ABOUT ME <span className="text-[#60a5fa]">//</span> BACKGROUND
             </h2>
           </div>
           <p className="text-xs font-mono text-[var(--theme-text-muted)] max-w-sm sm:text-right">
-            Computer Science student &amp; IT practitioner building resilient software and enterprise infrastructure.
+            CS senior &amp; IT builder focused on practical web apps and reliable infrastructure.
           </p>
         </div>
 
@@ -94,17 +66,24 @@ export const About: React.FC<AboutProps> = ({
           style={{ transitionDelay: '0.15s' }}
         >
           {HIGHLIGHTS.map((stat) => (
-            <div
+            <button
               key={stat.label}
-              className="p-4 sm:p-5 rounded-2xl bg-[var(--theme-surface)] border border-[var(--theme-border)] shadow-[var(--theme-surface-shadow)] theme-transition"
+              type="button"
+              onClick={() => onNavigate(stat.target)}
+              onMouseEnter={() => onCursorEnter?.('VIEW', 'hover')}
+              onMouseLeave={onCursorLeave}
+              className="group text-left p-4 sm:p-5 rounded-2xl bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[#60a5fa]/50 hover:-translate-y-1 shadow-[var(--theme-surface-shadow)] transition-all duration-300 theme-transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa]"
             >
-              <div className="text-2xl sm:text-3xl font-black font-display text-[#60a5fa] leading-none">
-                {stat.value}
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-2xl sm:text-3xl font-black font-display text-[#60a5fa] leading-none">
+                  {stat.value}
+                </div>
+                <ArrowRight className="w-4 h-4 text-[var(--theme-text-muted)] opacity-0 group-hover:opacity-100 group-hover:text-[#60a5fa] group-hover:translate-x-0.5 transition-all" />
               </div>
-              <div className="text-xs font-mono text-[var(--theme-text-muted)] mt-2">
+              <div className="text-xs font-mono text-[var(--theme-text-muted)] group-hover:text-[var(--theme-text-secondary)] mt-2 transition-colors">
                 {stat.label}
               </div>
-            </div>
+            </button>
           ))}
         </div>
 
@@ -183,13 +162,13 @@ export const About: React.FC<AboutProps> = ({
             <div className="pt-2 flex flex-col sm:flex-row gap-3">
               <button
                 type="button"
-                onClick={() => onNavigate('contact')}
-                onMouseEnter={() => onCursorEnter?.('CONTACT', 'hover')}
+                onClick={() => (onOpenResume ? onOpenResume() : onNavigate('contact'))}
+                onMouseEnter={() => onCursorEnter?.('RESUME', 'hover')}
                 onMouseLeave={onCursorLeave}
                 className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#60a5fa] hover:bg-[#3b82f6] text-black font-bold font-mono text-xs transition-all shadow-md focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
-                <span>Get in Touch / CV</span>
+                <span>View / Print Resume</span>
               </button>
 
               <button
@@ -215,10 +194,10 @@ export const About: React.FC<AboutProps> = ({
             {/* The Story & Vision */}
             <div className="bg-[var(--theme-surface)] p-6 sm:p-8 rounded-3xl border border-[var(--theme-border)] shadow-[var(--theme-surface-shadow)] space-y-4 theme-transition">
               <span className="text-xs font-mono font-bold text-[#60a5fa] uppercase tracking-wider block">
-                // ENGINEERING PHILOSOPHY
+                // HOW I WORK
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold font-display text-[var(--theme-text)] tracking-tight">
-                Crafting Scalable Code &amp; Reliable Infrastructure
+                Practical Code &amp; Reliable Systems
               </h3>
               <p className="text-[var(--theme-text-secondary)] text-sm sm:text-base leading-relaxed font-sans">
                 {PROFILE_DATA.bio}
@@ -232,7 +211,7 @@ export const About: React.FC<AboutProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between px-1">
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--theme-text-muted)]">
-                  // HOW I BRING IDEAS TO LIFE
+                  // WHAT I BUILD
                 </span>
                 <span className="text-xs font-mono text-[#60a5fa]">03 Disciplines</span>
               </div>

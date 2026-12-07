@@ -22,6 +22,7 @@ const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: 
 const ProjectModal = lazy(() => import('./components/ProjectModal').then((m) => ({ default: m.ProjectModal })));
 const ProjectDetailPage = lazy(() => import('./components/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage })));
 const CommandPalette = lazy(() => import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette })));
+const ResumeModal = lazy(() => import('./components/ResumeModal').then((m) => ({ default: m.ResumeModal })));
 
 const SectionFallback = () => (
   <div className="py-24 px-6 max-w-6xl mx-auto" aria-hidden="true">
@@ -37,6 +38,7 @@ export default function App() {
   const [dedicatedProject, setDedicatedProject] = useState<ProjectItem | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -132,6 +134,7 @@ export default function App() {
           onNavigate={handleNavNavigate}
           onToggleMobileMenu={toggleMobileMenu}
           onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+          onOpenResume={() => setIsResumeOpen(true)}
           onCursorEnter={(text, variant) => setCursorState(text, variant)}
           onCursorLeave={resetCursorState}
         />
@@ -147,15 +150,18 @@ export default function App() {
             />
           </Suspense>
         ) : (
-          <main className="relative z-10">
+          <main className="relative z-10 ambient-grid">
             <Hero
               onNavigate={scrollToSection}
+              onOpenResume={() => setIsResumeOpen(true)}
+              onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
               onCursorEnter={(text, variant) => setCursorState(text, variant)}
               onCursorLeave={resetCursorState}
             />
             <Suspense fallback={<SectionFallback />}>
               <About
                 onNavigate={scrollToSection}
+                onOpenResume={() => setIsResumeOpen(true)}
                 onCursorEnter={(text, variant) => setCursorState(text, variant)}
                 onCursorLeave={resetCursorState}
               />
@@ -218,6 +224,12 @@ export default function App() {
               onNavigate={handleNavNavigate}
               onOpenProject={(project) => setSelectedProject(project)}
             />
+          </Suspense>
+        )}
+
+        {isResumeOpen && (
+          <Suspense fallback={null}>
+            <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
           </Suspense>
         )}
 

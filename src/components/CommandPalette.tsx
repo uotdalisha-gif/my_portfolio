@@ -42,7 +42,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   };
 
   const items = useMemo<CommandItem[]>(() => {
-    const navCommands: CommandItem[] = NAV_ITEMS.map((item) => ({
+    const extraSections = [
+      { id: 'timeline', label: 'Timeline' },
+      { id: 'languages', label: 'Languages' },
+      { id: 'gallery', label: 'Gallery' }
+    ];
+
+    const navCommands: CommandItem[] = [
+      ...NAV_ITEMS,
+      ...extraSections
+    ].map((item) => ({
       id: `nav-${item.id}`,
       label: `Go to ${item.label}`,
       hint: `#${item.id}`,

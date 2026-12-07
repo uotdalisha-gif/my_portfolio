@@ -17,13 +17,23 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 }) => {
   return (
     <div
+      onClick={() => onSelect(project)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelect(project);
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label={`Open ${project.title} demo and architecture details`}
       onMouseEnter={() => {
         onCursorEnter?.('VIEW', 'hover');
       }}
       onMouseLeave={() => {
         onCursorLeave?.();
       }}
-      className="group bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[#60a5fa]/40 rounded-2xl overflow-hidden shadow-[var(--theme-surface-shadow)] hover:shadow-[0_12px_36px_rgba(59,130,246,0.15)] hover:-translate-y-1.5 transition-all duration-300 ease-out flex flex-col justify-between relative theme-transition"
+      className="group cursor-pointer bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[#60a5fa]/40 rounded-2xl overflow-hidden shadow-[var(--theme-surface-shadow)] hover:shadow-[0_12px_36px_rgba(59,130,246,0.15)] hover:-translate-y-1.5 transition-all duration-300 ease-out flex flex-col justify-between relative theme-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa]"
     >
       <div>
         {/* Simulated Browser Bar Mockup */}
@@ -84,7 +94,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       <div className="p-6 sm:p-7 pt-0 flex items-center justify-between border-t border-white/[0.06] mt-4">
         <button
           type="button"
-          onClick={() => onSelect(project)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelect(project);
+          }}
           className="px-4 py-2.5 bg-[#60a5fa] hover:bg-[#3b82f6] text-black font-semibold text-xs font-mono rounded-xl transition-all flex items-center gap-1.5 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
         >
           <span>Architecture &amp; Details</span>
@@ -97,6 +110,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
               aria-label={`View ${project.title} source code on GitHub`}
               className="p-2.5 border border-white/10 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa]"
             >
@@ -108,6 +122,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
               aria-label={`View live demonstration of ${project.title}`}
               className="p-2.5 border border-white/10 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa]"
             >

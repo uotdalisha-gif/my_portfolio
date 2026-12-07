@@ -1,6 +1,7 @@
 import {
   Palette,
   Server,
+  Code2,
   Network,
   BrainCircuit
 } from 'lucide-react';
@@ -31,9 +32,9 @@ export const PROFILE_DATA: ProfileInfo = {
   name: 'Uot Dalisha',
   nativeName: 'អ៊ួត ដាលីហ្សា',
   headline: 'IT Specialist & Developer',
-  subheadline: 'crafting resilient systems & modern digital experiences',
-  bio: 'Passionate Computer Science student and IT practitioner with a blend of software engineering, network administration, and visual UI design. Dedicated to building reliable, scalable, and intuitive technology solutions.',
-  secondaryBio: 'Currently pursuing a Bachelor of Computer Science at Build Bright University (BBU). Experienced in enterprise server configurations (Active Directory, DFS), full-stack development, and user-centric design principles.',
+  subheadline: 'building web apps & managing enterprise networks',
+  bio: "I'm a Computer Science senior at Build Bright University who enjoys both sides of tech—writing clean full-stack web apps and setting up reliable Windows Server & network labs.",
+  secondaryBio: 'Most of my hands-on work is split between React/TypeScript web projects, relational databases, and Active Directory / DFS infrastructure in VMware.',
   university: 'Build Bright University',
   faculty: 'Faculty of Science and Technology',
   location: 'Battambang, Cambodia',
@@ -49,12 +50,46 @@ export const PROFILE_DATA: ProfileInfo = {
 export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'timeline', label: 'Timeline' },
   { id: 'skills', label: 'Skills' },
-  { id: 'portfolio', label: 'Portfolio' },
-  { id: 'languages', label: 'Languages' },
-  { id: 'gallery', label: 'Gallery' },
+  { id: 'portfolio', label: 'Projects' },
   { id: 'contact', label: 'Contact' }
+];
+
+export const ROTATING_ROLES: string[] = [
+  'IT Infrastructure Specialist',
+  'Computer Science Senior',
+  'Full-Stack Developer',
+  'Systems Builder'
+];
+
+export const CORE_PILLARS = [
+  {
+    number: '01',
+    icon: Code2,
+    title: 'Full-Stack Web Development',
+    tag: 'DEVELOPMENT',
+    description:
+      'Building responsive web apps with React, TypeScript, and Next.js, backed by clean PostgreSQL and MySQL database schemas.',
+    deliverables: ['React + TypeScript Apps', 'PostgreSQL / MySQL', 'Vercel Deployments']
+  },
+  {
+    number: '02',
+    icon: Server,
+    title: 'Systems & Network Administration',
+    tag: 'SYSTEMS / NETWORKING',
+    description:
+      'Setting up multi-server Windows environments with Active Directory (AD DS), Group Policy (GPO), DFS replication, and VMware lab topologies.',
+    deliverables: ['AD DS & GPO', 'DFS Replication', 'VMware Server Labs']
+  },
+  {
+    number: '03',
+    icon: Palette,
+    title: 'Practical UI & Accessibility',
+    tag: 'DESIGN & ACCESSIBILITY',
+    description:
+      'Designing clean, fast interfaces with Tailwind CSS, keyboard-friendly navigation, and smooth dark/light themes that work well on any screen.',
+    deliverables: ['Responsive Tailwind UI', 'Keyboard & Motion A11y', 'Light & Dark Themes']
+  }
 ];
 
 export const FEATURED_TECH: string[] = [

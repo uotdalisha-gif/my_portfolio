@@ -128,10 +128,71 @@ export const LanyardCard: React.FC<LanyardCardProps> = ({
           </button>
         </div>
 
-        {/* Card Photo / Monogram Back */}
-        <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-[#0c0d12] border border-black/40 flex items-center justify-center shadow-inner pointer-events-none select-none">
-          {isFlipped ? (
-            <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#12131a] via-[#0c0d12] to-[#08090d] text-white space-y-4">
+        {/* Card Photo / Monogram Back with 3D Flip */}
+        <div className="relative aspect-[3/4] w-full perspective-1000 pointer-events-none select-none">
+          <div
+            className={`relative w-full h-full preserve-3d transition-transform duration-500 motion-reduce:transition-none ${
+              isFlipped ? 'rotate-y-180' : ''
+            }`}
+          >
+            {/* Front Face: Portrait + Cursor Color Reveal */}
+            <div className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-[#0c0d12] border border-black/40 flex items-center justify-center shadow-inner">
+              {PROFILE_DATA.avatarUrl ? (
+                <>
+                  <img
+                    src={PROFILE_DATA.avatarUrl}
+                    alt="Portrait of Uot Dalisha"
+                    width={288}
+                    height={384}
+                    decoding="async"
+                    fetchPriority="high"
+                    draggable={false}
+                    className="w-full h-full object-cover grayscale contrast-125 pointer-events-none select-none"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
+                  <div className="absolute inset-0 sketch-paper-overlay pointer-events-none" />
+                  <img
+                    src={PROFILE_DATA.avatarUrl}
+                    alt=""
+                    aria-hidden="true"
+                    width={288}
+                    height={384}
+                    decoding="async"
+                    draggable={false}
+                    className="absolute inset-0 w-full h-full object-cover contrast-105 pointer-events-none select-none transition-opacity duration-200"
+                    style={{
+                      opacity: isColorLocked || revealPos.active ? 1 : 0,
+                      maskImage: isColorLocked
+                        ? 'none'
+                        : `radial-gradient(circle 85px at ${revealPos.x}% ${revealPos.y}%, black 0%, transparent 100%)`,
+                      WebkitMaskImage: isColorLocked
+                        ? 'none'
+                        : `radial-gradient(circle 85px at ${revealPos.x}% ${revealPos.y}%, black 0%, transparent 100%)`
+                    }}
+                  />
+                </>
+              ) : (
+                <div className="flex flex-col items-center justify-center text-slate-500 space-y-2 p-4 text-center">
+                  <div className="w-16 h-16 rounded-full border-2 border-dashed border-slate-700 flex items-center justify-center">
+                    <span className="text-xs font-mono text-slate-400">PHOTO</span>
+                  </div>
+                  <span className="text-xs font-mono text-slate-400">Photo slot ready</span>
+                </div>
+              )}
+
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-mono text-white/80 pointer-events-none select-none">
+                <span className="tracking-widest uppercase font-bold text-white drop-shadow">DALISHA</span>
+                <span className="bg-black/60 px-2 py-0.5 rounded border border-white/10 backdrop-blur-sm">
+                  {isColorLocked ? 'COLOR: LOCKED' : 'ID: BBU-2026'}
+                </span>
+              </div>
+            </div>
+
+            {/* Back Face: Monogram & Credentials */}
+            <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl overflow-hidden bg-gradient-to-br from-[#12131a] via-[#0c0d12] to-[#08090d] border border-black/40 flex flex-col items-center justify-center p-6 text-center text-white space-y-4 shadow-inner">
               <div className="w-16 h-16 rounded-2xl bg-white text-black font-serif italic text-3xl font-bold flex items-center justify-center shadow-lg">
                 D
               </div>
@@ -140,65 +201,10 @@ export const LanyardCard: React.FC<LanyardCardProps> = ({
                 <p className="text-[11px] font-mono text-[#60a5fa]">IT Specialist &amp; Developer</p>
               </div>
               <div className="pt-2 border-t border-white/10 w-full text-[10px] font-mono text-slate-400 space-y-0.5">
-                <p>Build Bright University</p>
-                <p>Battambang, Cambodia</p>
+                <p>{PROFILE_DATA.university}</p>
+                <p>{PROFILE_DATA.location}</p>
               </div>
             </div>
-          ) : PROFILE_DATA.avatarUrl ? (
-            <>
-              {/* Base grayscale portrait */}
-              <img
-                src={PROFILE_DATA.avatarUrl}
-                alt="Portrait of Uot Dalisha"
-                width={288}
-                height={384}
-                decoding="async"
-                fetchPriority="high"
-                draggable={false}
-                className="w-full h-full object-cover grayscale contrast-110 pointer-events-none select-none"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
-              />
-              {/* Cursor-reactive (or click-locked) color reveal layer */}
-              <img
-                src={PROFILE_DATA.avatarUrl}
-                alt=""
-                aria-hidden="true"
-                width={288}
-                height={384}
-                decoding="async"
-                draggable={false}
-                className="absolute inset-0 w-full h-full object-cover contrast-105 pointer-events-none select-none transition-opacity duration-200"
-                style={{
-                  opacity: isColorLocked || revealPos.active ? 1 : 0,
-                  maskImage: isColorLocked
-                    ? 'none'
-                    : `radial-gradient(circle 85px at ${revealPos.x}% ${revealPos.y}%, black 0%, transparent 100%)`,
-                  WebkitMaskImage: isColorLocked
-                    ? 'none'
-                    : `radial-gradient(circle 85px at ${revealPos.x}% ${revealPos.y}%, black 0%, transparent 100%)`
-                }}
-              />
-            </>
-          ) : (
-            <div className="flex flex-col items-center justify-center text-slate-500 space-y-2 p-4 text-center pointer-events-none select-none">
-              <div className="w-16 h-16 rounded-full border-2 border-dashed border-slate-700 flex items-center justify-center">
-                <span className="text-xs font-mono text-slate-400">PHOTO</span>
-              </div>
-              <span className="text-xs font-mono text-slate-400">Photo slot ready</span>
-            </div>
-          )}
-
-          {/* Vignette overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-
-          {/* Subtle bottom tag */}
-          <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-mono text-white/80 pointer-events-none select-none">
-            <span className="tracking-widest uppercase font-bold text-white drop-shadow">DALISHA</span>
-            <span className="bg-black/60 px-2 py-0.5 rounded border border-white/10 backdrop-blur-sm">
-              {isColorLocked ? 'COLOR: LOCKED' : 'ID: BBU-2026'}
-            </span>
           </div>
         </div>
 

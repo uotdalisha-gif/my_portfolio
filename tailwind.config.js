@@ -11,6 +11,7 @@ export default {
       fontFamily: {
         sans: ['"Satoshi"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         display: ['"Clash Grotesk"', '"Satoshi"', 'sans-serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {

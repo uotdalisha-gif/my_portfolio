@@ -90,7 +90,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <span>BOARDING PASS · BBU-2026</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-display font-bold text-[var(--theme-text)]">
-                  Ready to collaborate on software or infrastructure?
+                  Got a project, internship, or IT role in mind?
                 </h3>
                 <p className="text-xs font-mono text-[var(--theme-text-muted)]">
                   {isTorn
@@ -164,10 +164,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               // GET IN TOUCH
             </span>
             <h2 className="text-3xl sm:text-5xl font-black tracking-tight font-display text-[var(--theme-text)] leading-tight">
-              Let's connect &amp; build resilient solutions.
+              Let's talk about your next project.
             </h2>
             <p className="text-[var(--theme-text-secondary)] text-base sm:text-lg leading-relaxed font-normal">
-              Whether you are looking for an IT specialist, a developer for modern full-stack web applications, or assistance with enterprise network infrastructure, feel free to reach out.
+              If you're hiring for an IT role, need help building a web app, or want to chat about networking and systems, send me a message.
             </p>
 
             <div className="space-y-4 pt-4">

@@ -9,7 +9,7 @@ export const Footer: React.FC = () => {
       <div className="container mx-auto px-6 max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <span className="font-bold text-[var(--theme-text)] font-display">dalisha.dev</span>
-          <span>— Clean code &amp; minimal modern engineering</span>
+          <span>— Built with React, TypeScript &amp; Tailwind CSS</span>
         </div>
         <div>
           <span>© {currentYear} {PROFILE_DATA.name}. All rights reserved.</span>

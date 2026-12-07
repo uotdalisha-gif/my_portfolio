@@ -89,17 +89,19 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredItems.map((item, idx) => (
-              <div
+              <button
                 key={item.id}
+                type="button"
                 onClick={() => setSelectedPhoto(item)}
                 onMouseEnter={() => onCursorEnter?.('ZOOM', 'hover')}
                 onMouseLeave={onCursorLeave}
-                className={`group cursor-pointer rounded-2xl overflow-hidden bg-[var(--theme-surface-2)] border border-[var(--theme-border)] hover:border-[#60a5fa]/40 transition-all duration-300 flex flex-col justify-between shadow-[var(--theme-surface-shadow)] hover:-translate-y-1.5 reveal-base theme-transition ${
+                aria-label={`View photo: ${item.title}`}
+                className={`group text-left cursor-pointer rounded-2xl overflow-hidden bg-[var(--theme-surface-2)] border border-[var(--theme-border)] hover:border-[#60a5fa]/40 transition-all duration-300 flex flex-col justify-between shadow-[var(--theme-surface-shadow)] hover:-translate-y-1.5 reveal-base theme-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa] ${
                   isVisible ? 'reveal-active' : ''
                 }`}
                 style={{ transitionDelay: `${0.1 * (idx + 1)}s` }}
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-black flex items-center justify-center">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-black flex items-center justify-center">
                   {item.imageUrl ? (
                     <img
                       src={item.imageUrl}
@@ -130,14 +132,14 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                     <Calendar className="w-3.5 h-3.5" />
                     <span>{item.date}</span>
                   </div>
-                  <h3 className="font-bold text-sm text-white group-hover:text-[#60a5fa] transition-colors leading-snug font-display">
+                  <h3 className="font-bold text-sm text-[var(--theme-text)] group-hover:text-[#60a5fa] transition-colors leading-snug font-display">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-slate-400 line-clamp-2">
+                  <p className="text-xs text-[var(--theme-text-muted)] line-clamp-2">
                     {item.description}
                   </p>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         )}
