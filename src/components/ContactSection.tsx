@@ -71,9 +71,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     <section
       id="contact"
       ref={ref}
-      className="py-28 sm:py-36 bg-[var(--theme-bg-alt)] border-t border-[var(--theme-border)] text-[var(--theme-text)] relative theme-transition"
+      className="py-16 sm:py-20 bg-[var(--theme-bg-alt)] border-t border-[var(--theme-border)] text-[var(--theme-text)] relative theme-transition"
     >
-      <div className="container mx-auto px-6 max-w-6xl space-y-12">
+      <div className="container mx-auto px-6 max-w-6xl space-y-8">
         {/* Interactive Tearable Boarding-Pass Ticket CTA */}
         <div
           className={`rounded-3xl bg-[var(--theme-surface)] border border-[var(--theme-border)] shadow-[var(--theme-surface-shadow)] overflow-hidden reveal-base theme-transition ${
